@@ -52,7 +52,7 @@
   <p class="pg-summary-page">The page opens with the project at a glance and then the devlog, newest first. After it come what the game will be, the milestone road, the road ahead and the AI effort to get there, what exists today, how it is made, every test and the earlier proof of concept.</p>
   <p class="pg-lead">Orion-81 is a space combat game with six degrees of freedom: you move and turn freely along every axis. You pilot a single heavy ship and point its nose with the mouse. The pace is unhurried, yet the controls answer at once: every input takes effect from the next 8 millisecond step, and a big ship simply takes longer to come round.</p>
   <p>It has a purpose beyond play. Its revenue is meant to help support software engineers and graphic designers whose work has been affected by artificial intelligence.</p>
-  <p class="pg-status-line"><strong>In development.</strong> As of 20 November 2026, 12:45 UTC, built so far: the rules core (M2), the demo's rules (M2.1), ships as machines (M2.2, done on 26 October 2026), the engine-neutral first-flight layer (M3a, done on 28 October 2026), game modes, balance and sub-system combat (M2.3, done on 31 October 2026) and air, orbit and descent (M2.4, done on 1 November 2026). By 10 November, M4a, the engine-neutral half of M4, was built on its own branch. On 18 November 2026 the first builds of the asteroid-field demo that a person can start and play were made, drawn by a small Windows program written for the project. The game engine is Unreal Engine 5.8.4, chosen on 7 November 2026; work in it began on 18 November, four builds of the demo drawn by the engine were packaged on 19 November and two more on 20 November. The sixth draws ships from their cut parts, with turrets that turn. All these builds are internal.</p>
+  <p class="pg-status-line"><strong>In development.</strong> As of 22 November 2026, 00:44 UTC, built so far: the rules core (M2), the demo's rules (M2.1), ships as machines (M2.2, done on 26 October 2026), the engine-neutral first-flight layer (M3a, done on 28 October 2026), game modes, balance and sub-system combat (M2.3, done on 31 October 2026) and air, orbit and descent (M2.4, done on 1 November 2026). By 11 November, M4a, the engine-neutral half of M4, was built on its own branch. On 18 November 2026 the first builds of the asteroid-field demo that a person can start and play were made, drawn by a small desktop program written for the project. The game engine is Unreal Engine 5.8.4, chosen on 7 November 2026; work in it began on 18 November, and thirteen builds of the demo drawn by the engine have been packaged since, 0.4.0 to 0.16.0. M3b, first flight in the game engine, is built and waits for Andrius's first flight. All these builds are internal.</p>
 </section>
 
 <section id="glance" aria-labelledby="glance-h">
@@ -66,14 +66,14 @@
   <h3 class="pg-sub">The AI effort to get there: estimate of <span data-o81-stat="est_date">31 October 2026</span></h3>
   <ul class="pg-stats">
     <li class="pg-stat rv"><span class="pg-stat-num">about <span data-o81-stat="tokens_bn">67</span> billion</span><span class="pg-stat-cap">tokens of AI work to go on the whole remaining road, within a range of <span data-o81-stat="tokens_low_bn">36</span> to <span data-o81-stat="tokens_high_bn">139</span> billion</span></li>
-    <li class="pg-stat rv"><span class="pg-stat-num">about <span data-o81-stat="weeks">11</span> weeks</span><span class="pg-stat-cap">of AI work at the current pace, within a range of <span data-o81-stat="weeks_low">6</span> to <span data-o81-stat="weeks_high">23</span> weeks</span></li>
+    <li class="pg-stat rv"><span class="pg-stat-num">about <span data-o81-stat="weeks">11</span> weeks</span><span class="pg-stat-cap">of AI work at the pace of that date, within a range of <span data-o81-stat="weeks_low">6</span> to <span data-o81-stat="weeks_high">23</span> weeks</span></li>
     <li class="pg-stat rv"><span class="pg-stat-num">about <span data-o81-stat="weeks_free">0.4</span> weeks</span><span class="pg-stat-cap">of that was engine-free work on that date: the rest of air, orbit and descent, merged since on 1 November, and of M4a, the engine-neutral half of M4</span></li>
-    <li class="pg-stat rv"><span class="pg-stat-num">about <span data-o81-stat="weeks_engine">9.8</span> weeks</span><span class="pg-stat-cap">of that is engine work, with a wider range because none of it has been measured yet</span></li>
+    <li class="pg-stat rv"><span class="pg-stat-num">about <span data-o81-stat="weeks_engine">9.8</span> weeks</span><span class="pg-stat-cap">of that was engine work, with a wider range because none of it had been measured on that date</span></li>
     <li class="pg-stat rv"><span class="pg-stat-num"><span data-o81-stat="finish">around 29 January 2027</span></span><span class="pg-stat-cap">for the last planned milestone, between <span data-o81-stat="finish_low">late December 2026</span> and <span data-o81-stat="finish_high">mid April 2027</span></span></li>
     <li class="pg-stat rv"><span class="pg-stat-num"><span data-o81-stat="used_bn">19.9</span> billion</span><span class="pg-stat-cap">tokens used, from <span data-o81-stat="used_from">14 October 2026</span> to <span data-o81-stat="used_to">2 November 2026</span></span></li>
   </ul>
   <p class="pg-quiet">Effort is counted in tokens, the small pieces of text the AI reads and writes. These are totals only.</p>
-  <p class="pg-quiet">How it is worked out: the tokens each finished milestone used are counted from the work records, and each remaining milestone is sized against a finished one of known cost. The engine work has not been measured yet, so its range is wider.</p>
+  <p class="pg-quiet">How it is worked out: the tokens each finished milestone used are counted from the work records, and each remaining milestone is sized against a finished one of known cost. The engine work had not been measured on that date, so its range is wider. This estimate of 31 October 2026 was made before any work in the game engine and is being revised; it holds no forecast made since that date.</p>
 </section>
 
 <div class="streak" aria-hidden="true"></div>
@@ -86,6 +86,14 @@
     <button type="button" class="btn btn-quiet" id="o81-collapse-all" aria-controls="o81-log">Collapse all</button>
   </div>
   <ol class="pg-log" id="o81-log">
+    <li class="pg-entry rv">
+      <span class="pg-date">22 November</span>
+      <h3 class="pg-entry-h">Seven more engine builds, the checks they owed, and the Progress chart drawn again</h3>
+      <p>Between 01:34 and 12:15 UTC on 21 November six more builds drawn by Unreal Engine 5.8.4 were packaged and tagged, 0.10.0 to 0.15.0. 0.10.0 mends four faults named in 0.9.0, adds a first flight that explains itself, and gives every one of the sixteen ship classes a model, seven of them provisional. 0.11.0 shows damage a player can see: holes, torn faces that glow and cool, and modules that burn. 0.12.0 adds drifting wreckage and dust specks round the camera, so that movement can be read in empty space. 0.13.0 gives the hulls a new paint. 0.14.0 adds an options screen for the picture quality and the sound. 0.15.0 adds a hangar: on the start screen the chosen ship turns under a card of its role, size, mass, speed and weapons, written from the rules' own class table. At 21:36 UTC on 21 November 0.16.0 followed, the first build since 0.9.0 to be judged in pictures, with the full checks again: the heaviest scene becomes a match with a drone wave, and eight faults found by the owed checks are mended.</p>
+      <p>At about 01:10 UTC on 21 November Andrius asked for build 0.10.0 and five more versions overnight, skipping the checks that could be skipped with confidence. So these builds were released with lighter checks than the ones before them: each built and passed its own tests and the build's automation tests, but no picture was judged before release, no run was measured, and 0.11.0 to 0.15.0 had no review round. The checks they owed were made on 21 November on build 0.15.0: a review of the code with second readers, 202 pictures with two judges, the build checks with both compiler set-ups, and measured runs. They confirmed 29 faults in the code and 48 in the pictures, nine of those in how the pictures were taken. Among them, the card of four ship classes cut its weapons list short, moving hulls still broke into speckle and smear, and torn faces hardly glowed: the builds' own notes had said more than the pictures showed. The first mends are in 0.16.0; more are planned for the builds after it. Every one of these builds is internal; none is offered for download.</p>
+      <p>The Progress chart was generated again from the project's tracker and the game's history, as of 00:49 UTC on 22 November 2026; its data had last been generated on 7 November 2026. Its roadmap now shows, for each milestone, the work that is built and the work still open: M3b is built and waits for Andrius's first flight; M4, the clean v0 demo, is built in large part and closes when he has played it and accepted it; parts of M5, M6, M6.1, M7, M8, M9 and M10 are built; M8.1, M10.1 and M11 are not started. The dashed spans are still the estimate of 31 October 2026, which is being revised. The Agent Provenance Graph was generated again first, as of 00:35 UTC. Andrius asked on 21 November for the chart to match the work done.</p>
+    </li>
+
     <li class="pg-entry rv">
       <span class="pg-date">20 November</span>
       <h3 class="pg-entry-h">The Agent Provenance Graph is current again</h3>
@@ -269,7 +277,7 @@
 
 <section id="ahead" aria-labelledby="ahead-h">
   <h2 id="ahead-h"><span class="stars" aria-hidden="true"><i></i><i></i><i></i></span>Road ahead and the AI effort to get there</h2>
-  <p>The rest of the road, in order. The game engine is Unreal Engine 5.8.4; work in it began on 18 November 2026. M4a, the engine-neutral half of M4, needs no game engine and was built by 10 November. Work on parts of later milestones began in the night of 18 to 19 November: multiplayer on a local network (M5), tested with four programs on one computer; carriers with bays and wings (M7); ship tiers, loadout rules and a local profile store (M8); a scoreboard and kill feed (M9); and the sector data of three more maps (M10). As of 19 November 2026, 06:45 UTC, none of these milestones is done.</p>
+  <p>The rest of the road, in order. The game engine is Unreal Engine 5.8.4; work in it began on 18 November 2026. M4a, the engine-neutral half of M4, needs no game engine and was built by 10 November. Work on parts of later milestones began in the night of 18 to 19 November: multiplayer on a local network (M5), tested with four programs on one computer; carriers with bays and wings (M7); ship tiers, loadout rules and a local profile store (M8); a scoreboard and kill feed (M9); and the sector data of three more maps (M10). As of 22 November 2026, 00:44 UTC, none of these milestones is done.</p>
   <ol class="pg-list pg-ahead">
     <li><strong>M4a.</strong> The engine-neutral half of M4. Built by 10 November on its own branch, ahead of its close and its merge into the main line. No engine needed.</li>
     <li><strong>M3b.</strong> First flight in the game engine, Unreal Engine 5.8.4: a ship flown in the engine. Under way since 18 November 2026; it closes when Andrius has flown it himself and accepted it.</li>
@@ -277,7 +285,7 @@
   </ol>
 
   <h3 class="pg-sub">How the estimate is made</h3>
-  <p>The totals are at the top of this page. The estimate is measured from the work so far: each engine-free milestone is judged from what the same kind of work has already cost. The engine milestones have no measured basis yet, so they are judged by size and their range is wider.</p>
+  <p>The totals are at the top of this page. The estimate of 31 October 2026 was measured from the work up to that date: each engine-free milestone was judged from what the same kind of work had already cost. The engine milestones had no measured basis then, so they were judged by size and their range is wider. Work in the game engine began on 18 November; the estimate is being revised.</p>
 </section>
 
 <section id="built" aria-labelledby="built-h">
@@ -285,7 +293,7 @@
   <div class="pg-cards">
     <div class="pg-card rv"><p>The rules core, written in C++. It covers flight; the five weapon families (lasers, rotary cannons, rockets, railguns and point defence); turrets and automatic mounts; damage that travels through each ship's graph of modules; and the world step, which can record a replay and take a fingerprint of the game state, so the same inputs always give the same result. On top of it sit the demo's rules: the sides, respawns, pickups and score, single-player waves, drones and computer pilots, and four difficulty levels. Ships are machines now: damage spreads from part to part, damage control can stop it, a pilot can aim at a ship's subsystems, wrecks break into tumbling debris that can be salvaged, and engines, shields and weapon mounts are power modules. Without any game engine, the presentation layer (M3a) adds cameras, the lens, input, the session, the host and a replay tool. Since 31 October the main line also holds M2.3: game modes, balance and sub-system combat. Since 1 November it also holds M2.4: flight in an atmosphere, linked zones with a flown descent and re-entry heating.</p></div>
     <div class="pg-card rv"><p>The rules give identical results when built with two different compilers. On the main line, 2,005 automated tests of the rules pass and 201 more are skipped, and a further 239 test the presentation layer. Each of the two test programs runs in under one second. The table under "Every test" is a snapshot of 29 October 2026 and lists the <span data-o81-bind="count">1396</span> rules tests of that date.</p></div>
-    <div class="pg-card pg-card-quote rv"><p>As of 20 November 2026, 12:45 UTC: ten internal builds of the asteroid-field demo, none offered for download. Four, made on 18 November, are drawn by a small Windows program written for the project; six, packaged on 19 and 20 November, are drawn by Unreal Engine 5.8.4. M4 is the milestone at which Andrius plays the packaged engine build and accepts it.</p></div>
+    <div class="pg-card pg-card-quote rv"><p>As of 22 November 2026, 00:44 UTC: seventeen internal builds of the asteroid-field demo, none offered for download. Four, made on 18 November, are drawn by a small desktop program written for the project; thirteen, packaged from 19 November on, are drawn by Unreal Engine 5.8.4. M4 is the milestone at which Andrius plays the packaged engine build and accepts it.</p></div>
   </div>
 </section>
 
@@ -319,7 +327,7 @@
   <p>&copy; 2026 Andrius Bubliauskas. All rights reserved.</p>
   <p>Anthropic, Claude and Claude Code are trademarks of Anthropic, PBC. Orion-81 is not affiliated with, sponsored or endorsed by Anthropic.</p>
   <p>No trackers, no cookies, nothing loaded from other sites.</p>
-  <p>Site version 3.7.7, updated 20 November 2026.</p>
+  <p>Site version 3.8.1, updated 22 November 2026.</p>
 </footer>
 <script src="../assets/data/test-index.js"></script>
 <script src="../assets/data/progress-stats.js"></script>
