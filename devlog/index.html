@@ -52,7 +52,7 @@
   <p class="pg-summary-page">The page opens with the project at a glance and then the devlog, newest first. After it come what the game will be, the milestone road, the road ahead and the AI effort to get there, what exists today, how it is made, every test and the earlier proof of concept.</p>
   <p class="pg-lead">Orion-81 is a space combat game with six degrees of freedom: you move and turn freely along every axis. You pilot a single heavy ship and point its nose with the mouse. The pace is unhurried, yet the controls answer at once: every input takes effect from the next 8 millisecond step, and a big ship simply takes longer to come round.</p>
   <p>It has a purpose beyond play. Its revenue is meant to help support software engineers and graphic designers whose work has been affected by artificial intelligence.</p>
-  <p class="pg-status-line"><strong>In development.</strong> As of 22 November 2026, 00:44 UTC, built so far: the rules core (M2), the demo's rules (M2.1), ships as machines (M2.2, done on 26 October 2026), the engine-neutral first-flight layer (M3a, done on 28 October 2026), game modes, balance and sub-system combat (M2.3, done on 31 October 2026) and air, orbit and descent (M2.4, done on 1 November 2026). By 11 November, M4a, the engine-neutral half of M4, was built on its own branch. On 18 November 2026 the first builds of the asteroid-field demo that a person can start and play were made, drawn by a small desktop program written for the project. The game engine is Unreal Engine 5.8.4, chosen on 7 November 2026; work in it began on 18 November, and thirteen builds of the demo drawn by the engine have been packaged since, 0.4.0 to 0.16.0. M3b, first flight in the game engine, is built and waits for Andrius's first flight. All these builds are internal.</p>
+  <p class="pg-status-line"><strong>In development.</strong> As of 23 November 2026, 07:30 UTC, built so far: the rules core (M2), the demo's rules (M2.1), ships as machines (M2.2, done on 26 October 2026), the engine-neutral first-flight layer (M3a, done on 28 October 2026), game modes, balance and sub-system combat (M2.3, done on 31 October 2026) and air, orbit and descent (M2.4, done on 1 November 2026). By 11 November, M4a, the engine-neutral half of M4, was built on its own branch. On 18 November 2026 the first builds of the asteroid-field demo that a person can start and play were made, drawn by a small desktop program written for the project. The game engine is Unreal Engine 5.8.4, chosen on 7 November 2026; work in it began on 18 November, and sixteen builds of the demo drawn by the engine have been packaged since, 0.4.0 to 0.19.0. M3b, first flight in the game engine, is built; it closes when Andrius has flown it and accepted it. All these builds are internal.</p>
 </section>
 
 <section id="glance" aria-labelledby="glance-h">
@@ -86,6 +86,13 @@
     <button type="button" class="btn btn-quiet" id="o81-collapse-all" aria-controls="o81-log">Collapse all</button>
   </div>
   <ol class="pg-log" id="o81-log">
+    <li class="pg-entry rv">
+      <span class="pg-date">23 November</span>
+      <h3 class="pg-entry-h">The battle behind the home page: ships now break where they are hit</h3>
+      <p>Behind the home page a battle between two fleets has run on a loop of 60 seconds since 12 November. Until this update, when one of its mid-size or large ships was lost, the ship was cut into parts along straight lines. On 22 November Andrius asked for something closer to real life: small pieces coming off where the shots land, and a ship's modules breaking away where they are hit.</p>
+      <p>That is how the battle now draws it. Shots that land on a mid-size or large ship throw small chips from the place they strike. Such a ship, when it is lost, is brought down by shots that can be seen arriving, and each of them breaks a module off the hull near where it lands. A piece that comes free keeps the speed and the spin it was given, as a body in space does, and what is left of the ship drifts on with some of its modules still in place.</p>
+    </li>
+
     <li class="pg-entry rv">
       <span class="pg-date">22 November</span>
       <h3 class="pg-entry-h">Seven more engine builds, the checks they owed, and the Progress chart drawn again</h3>
@@ -293,7 +300,7 @@
   <div class="pg-cards">
     <div class="pg-card rv"><p>The rules core, written in C++. It covers flight; the five weapon families (lasers, rotary cannons, rockets, railguns and point defence); turrets and automatic mounts; damage that travels through each ship's graph of modules; and the world step, which can record a replay and take a fingerprint of the game state, so the same inputs always give the same result. On top of it sit the demo's rules: the sides, respawns, pickups and score, single-player waves, drones and computer pilots, and four difficulty levels. Ships are machines now: damage spreads from part to part, damage control can stop it, a pilot can aim at a ship's subsystems, wrecks break into tumbling debris that can be salvaged, and engines, shields and weapon mounts are power modules. Without any game engine, the presentation layer (M3a) adds cameras, the lens, input, the session, the host and a replay tool. Since 31 October the main line also holds M2.3: game modes, balance and sub-system combat. Since 1 November it also holds M2.4: flight in an atmosphere, linked zones with a flown descent and re-entry heating.</p></div>
     <div class="pg-card rv"><p>The rules give identical results when built with two different compilers. On the main line, 2,005 automated tests of the rules pass and 201 more are skipped, and a further 239 test the presentation layer. Each of the two test programs runs in under one second. The table under "Every test" is a snapshot of 29 October 2026 and lists the <span data-o81-bind="count">1396</span> rules tests of that date.</p></div>
-    <div class="pg-card pg-card-quote rv"><p>As of 22 November 2026, 00:44 UTC: seventeen internal builds of the asteroid-field demo, none offered for download. Four, made on 18 November, are drawn by a small desktop program written for the project; thirteen, packaged from 19 November on, are drawn by Unreal Engine 5.8.4. M4 is the milestone at which Andrius plays the packaged engine build and accepts it.</p></div>
+    <div class="pg-card pg-card-quote rv"><p>As of 23 November 2026, 07:30 UTC: twenty internal builds of the asteroid-field demo, none offered for download. Four, made on 18 November, are drawn by a small desktop program written for the project; sixteen, packaged from 19 November on, are drawn by Unreal Engine 5.8.4. M4 is the milestone at which Andrius plays the packaged engine build and accepts it.</p></div>
   </div>
 </section>
 
@@ -327,7 +334,7 @@
   <p>&copy; 2026 Andrius Bubliauskas. All rights reserved.</p>
   <p>Anthropic, Claude and Claude Code are trademarks of Anthropic, PBC. Orion-81 is not affiliated with, sponsored or endorsed by Anthropic.</p>
   <p>No trackers, no cookies, nothing loaded from other sites.</p>
-  <p>Site version 3.8.1, updated 22 November 2026.</p>
+  <p>Site version 3.9.0, updated 23 November 2026.</p>
 </footer>
 <script src="../assets/data/test-index.js"></script>
 <script src="../assets/data/progress-stats.js"></script>

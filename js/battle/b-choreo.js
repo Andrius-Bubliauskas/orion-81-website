@@ -58,7 +58,7 @@ function decode() {
   for (i = 0; i < D.S.length / 9; i++) {
     g0 = num(D.S, 9 * i, 3); g1 = num(D.S, 9 * i + 3, 3); g2 = num(D.S, 9 * i + 6, 3);
     o = { t0: (g0 & 8191) / 100, dur: (g2 & 1023) / 100, kind: (g0 >> 13) & 3, from: g1 & 127, gun: g0 >> 15,
-      to: (g1 >> 7) & 127, hit: (g1 >> 14) & 1, n: (g2 >> 14) + 1, dmg: g1 >> 15, dir: (g2 >> 10) & 15 };
+      to: (g1 >> 7) & 127, hit: (g1 >> 14) & 1, n: (g2 >> 14) + 1, dmg: (g1 >> 15) & 3, k: g1 >> 17, dir: (g2 >> 10) & 15 };
     if (!hA[o.to] || !roster[o.from]) throw 0;
     shots.push(o);
     if (o.hit) { hA[o.to].push((o.t0 + o.dur) % 60); hM[o.to].push(D.D[o.dmg]); hR[o.to].push(o.dir * TWO / 16); }
