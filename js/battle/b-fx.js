@@ -1,610 +1,80 @@
 /* (c) 2026 Andrius Bubliauskas. All rights reserved. */
 (function () {
 'use strict';
-window.O81B = window.O81B || {};
-var DG = .0174533, TP = 6.2832, NL = 4096, NS = 4096, M = Math, rnd, age, qrot, sstep, qmul, qaxis, clamp;
-var CS, core, ch, sh, TY, L, S, nl = 0, ns = 0, nc = 0, gl = [], so, N = 0, NB = 0, SC, SG, BC, step = 0, sc = 0, ready = 0, bt;
-var WC = [], WB = [], WS = [], WE = [], ap = new Float32Array(6);
-var rk = new Float32Array(12), RM = [], tw = new Float32Array(3), t2 = new Float32Array(3), bv = new Float32Array(3), wv = new Float32Array(3);
-var MP = 1.9, hc = new Float32Array(3), DX = new Float32Array([-1, 0, 0]), TC = null;
-var NK = 0, KB = [], BKI = [], BV = [], WW, CP, hid, HB, HL = [], NH = 0, MC = [];
-var ta = new Float64Array(4), tq = new Float64Array(4), q1 = new Float64Array(4), q2 = new Float64Array(4);
-var u1 = new Float64Array(3), u2 = new Float64Array(3), u3 = new Float64Array(3), hp = new Float64Array(9), u4 = new Float64Array(3), u5 = new Float64Array(3), u6 = new Float64Array(3), u7 = new Float64Array(3), u8 = new Float64Array(3), KR = new Float64Array(17), KI = new Int32Array(17), at = new Uint8Array(26);
-var fx = { L: null, S: null, W: null, C: null, hid: null, nl: 0, ns: 0, nw: 0, nc: 0, init: init, prep: prep, build: build };
-function pL(a, b, c, d, e, f, w, tl, cr, cg, cb, sr, sg, sb, k) {
-	if (nl >= NL || k <= .002) return;
-	var o = nl++ * 16, i;
-	for (i = 0; i < 15; i++) L[o + i] = arguments[i];
-	L[o + 15] = 0;
-}
-function pS(x, y, z, r, cr, cg, cb, k, sp, a, b) {
-	if (ns >= NS || k <= .002) return;
-	var o = ns++ * 12, i;
-	for (i = 0; i < 11; i++) S[o + i] = arguments[i] || 0;
-	S[o + 11] = 0;
-}
-function far(x, y, z, m, F) {
-	if (!F.eye || !F.cssH) return 0;
-	var d = F.eye[2] - z, w;
-	if (!(d > 1)) d = 1;
-	w = d * .26795;
-	return M.abs(x) > w * F.cssW / F.cssH + m || M.abs(y - F.camY - (F.bgY - F.camY) * d / F.eye[2]) > w + m;
-}
-function wp(P, Q, i, p, s) {
-	qrot(Q, i * 4, p, 0, tw, 0);
-	wv[0] = P[i * 3] + tw[0] * s; wv[1] = P[i * 3 + 1] + tw[1] * s; wv[2] = P[i * 3 + 2] + tw[2] * s;
-}
-function ln(x, y, z) { return M.sqrt(x * x + y * y + z * z); }
-function du(s) { return s.dur > .05 ? s.dur : .05; }
+window.O81B=window.O81B || {};
+var mn=Math.min,mx=Math.max,abs=Math.abs,sq=Math.sqrt,F4=Float32Array,F8=Float64Array,U8=Uint8Array,I4=Int32Array,DG=.0174533,TP=6.2832,NL=4096,NS=4096,M=Math,rnd,age,wrap,qrot,sstep,qmul,qaxis,clamp,R5,DM;
+var CS,core,ch,sh,TY,L,S,nl=0,ns=0,nc=0,gl,gi,TI,MB,RM,so,N,NB,NR,SC,SG,BC,step,ready,bt,ps,nsh,MP=1.9,TC,csT=-1,HK=[1,.85,.55,1,.55,.18,.9,.35,.1,.5,.12,.05];
+var WC=[],WB=[],WS=[],WE=[],rk=new F4(12),tw=v(),bv=v(),wv=v(),t2=v(),hc=v(),DX=new F4([-1,0,0]);
+var SY,BV,BD,WL,LA,LM,WW,CP,hid,HB,HL,NH,MC,SS,PL,bm,TO,LH,NF,R,RT,RS,RU,RO,GW,LF,XA,X,XO,CA,CD,CDO,MA,MK,NM,FD,DK,G,MX;
+var q1=new F8(4),q2=new F8(4),ta=new F8(4),tq=new F8(4),hp=new F8(9),ro=new F8(8),one=new U8(26);
+var u1=v(),u2=v(),u3=v(),u4=v(),u5=v(),u6=v(),u7=v(),u8=v(),gv=v(),dh=v(),Pc=v(),Bp=v(),Xp=v(),nn=v(),uu=v();
+var rI,rK,rl,rg,Tc,me,sm,g0,e0,mb,ncm,cor,cC=[],cD=[],dm=new F8(128),sx=new U8(128),at=new U8(26),hpA=new F8(128),DD=new F8(128),lostT,mob,fpt,ze,md,res,gm,cK;
+var fx={ L: null,S: null,W: null,C: null,hid: null,nl: 0,ns: 0,nw: 0,nc: 0,init: init,prep: prep,build: build,pose: pz,cs: cs,cd: cd,rend: rend };
+function pL(a,b,c,d,e,f,w,tl,cr,cg,cb,sr,sg,sb,k) { if (nl>=NL || k<=.002) return; var o=nl++ * 16,i; for (i=0; i<15; i++) L[o + i]=arguments[i]; L[o + 15]=0;}
+function pS(x,y,z,r,cr,cg,cb,k,sp,a,b) { if (ns>=NS || k<=.002) return; var o=ns++ * 12,i; for (i=0; i<11; i++) S[o + i]=arguments[i] || 0; S[o + 11]=0;}
+function far(x,y,z,m,F) { if (!F.eye || !F.cssH) return 0; var d=F.eye[2] - z,w; if (!(d>1)) d=1; w=d * .26795; return abs(x)>w * F.cssW / F.cssH + m || abs(y - F.camY - (F.bgY - F.camY) * d / F.eye[2])>w + m;}
+function wp(P,Q,i,p,s) { qrot(Q,i * 4,p,0,tw,0); wv[0]=P[i * 3] + tw[0] * s; wv[1]=P[i * 3 + 1] + tw[1] * s; wv[2]=P[i * 3 + 2] + tw[2] * s;}
+function ln(x,y,z) { return sq(x * x + y * y + z * z); }
+function du(s) { return s.dur>.05 ? s.dur : .05; }
 function eo(g) { return 1 - (1 - g) * (1 - g); }
-function lp(a, b, f) { return a + (b - a) * f; }
-function tyOf(i) { return sh.index[ch.roster[i].type] | 0; }
-function init(c) {
-	core = O81B.core; rnd = core.rnd; age = core.age; qrot = core.qrot; qmul = core.qmul; qaxis = core.qaxis; sstep = core.sstep; clamp = core.clamp; ch = c.choreo; sh = c.ships; TY = sh.types;
-	L = fx.L = new Float32Array(NL * 16); S = fx.S = new Float32Array(NS * 12);
-	nl = ns = nc = fx.nl = fx.ns = fx.nc = 0; fx.K = [];
-	so = {};
-	var i, j, g, l;
-	gl = [];
-	WW = fx.W = new Float32Array(1296); fx.nw = 0; CP = fx.C = new Float32Array(9600);
-	for (i = 0; i < sh.types.length; i++) {
-	g = TY[i].guns || []; l = [[], [], [], []];
-	for (j = 0; j < g.length; j++) if (l[g[j].kind]) l[g[j].kind].push(g[j]);
-	gl.push(l);
-	g = TY[i].engines || []; RM[i] = 0;
-	for (j = 0; j < g.length; j++) if (g[j].r > RM[i]) RM[i] = g[j].r;
-	}
-	CS = ch.shots; N = CS.length; NB = ch.booms.length; RM.length = sh.types.length;
-	SC = new Float32Array(N * 14 + 1); SG = new Float32Array(N + 1); BC = new Float32Array(NB * 14 + 1);
-	HB = new Float64Array(N * 24 + 1); hid = fx.hid = new Uint8Array(ch.N); HL = []; NH = 0; MC = [];
-	KB = []; BKI = [];
-	for (i = 0; i < NB; i++) {
-	g = ch.booms[i]; BKI[i] = g.br === 1 && g.size > 0 ? KB.push(i) - 1 : -1;
-	}
-	NK = KB.length; BV = [];
-	for (i = 0; i < NK; i++) BV.push(new Float64Array(584));
-	step = sc = bt = 0; ready = 0; WC.length = WB.length = WS.length = WE.length = 0;
-}
-function gp(i, k, gun, t, o, oo) {
-	ch.state(i, t, so);
-	var ti = tyOf(i), l = gl[ti][k];
-	wp(so.p, so.q, 0, l[gun % l.length].p, TY[ti].scale);
-	o[oo] = wv[0]; o[oo + 1] = wv[1]; o[oo + 2] = wv[2];
-}
-function tp(i, t, o, oo) {
-	ch.state(i, t, so);
-	o[oo] = so.p[0]; o[oo + 1] = so.p[1]; o[oo + 2] = so.p[2];
-}
-function shotPrep(si) {
-	var s = CS[si], o = si * 14, n = s.n || 1, k = s.kind, t0 = s.t0, d = du(s), gap, gb, ta, tb, ty, a, l;
-	SC[o + 12] = 0;
-	l = k >= 0 && k <= 3 ? gl[tyOf(s.from)][k] : null;
-	if (!l || !l.length) return;
-	gap = k === 0 ? .04 + .16 * rnd(si, 1) : k === 2 ? .09 : M.min(.07, d / n);
-	SG[si] = gap;
-	if (k === 1) { gb = ta = tb = t0 + d; }
-	else { gb = t0 + (n - 1) * gap; ta = t0 + d; tb = gb + d; }
-	gp(s.from, k, s.gun, t0, SC, o); gp(s.from, k, s.gun, gb, SC, o + 3);
-	tp(s.to, ta, SC, o + 6); tp(s.to, tb, SC, o + 9);
-	SC[o + 12] = TY[tyOf(s.from)].scale || 1;
-	ty = TY[tyOf(s.to)]; a = ty.shield;
-	SC[o + 13] = 1.5 * M.max(a[0], a[1], a[2]) * ty.scale;
-	if (s.hit) hitPrep(si);
-}
-function boomPrep(bi) {
-	var b = ch.booms[bi], o = bi * 14, ty = TY[tyOf(b.ship)], k;
-	ch.state(b.ship, b.t - .0667, so);
-	BC[o + 3] = so.p[0]; BC[o + 4] = so.p[1]; BC[o + 5] = so.p[2];
-	ch.state(b.ship, b.t - .0333, so);
-	for (k = 0; k < 3; k++) { BC[o + 3 + k] = (so.p[k] - BC[o + 3 + k]) / .0334; BC[o + k] = so.p[k] + BC[o + 3 + k] * .0333; }
-	for (k = 0; k < 4; k++) BC[o + 6 + k] = so.q[k];
-	BC[o + 10] = ty.len * ty.scale * .5; BC[o + 12] = b.t; BC[o + 13] = b.size;
-}
-function num(a, b) { return a - b; }
-function evs(m, l) {
-	var i, k;
-	for (i = 0; i < l.length; i++) {
-	k = l[i].carrier * 8 + (l[i].bay & 7);
-	(m[k] = m[k] || []).push(core.wrap(l[i].t));
-	}
-}
-function waves() {
-	var m = {}, i, c, k, ts, n, g, mi, gap, st, u, idx;
-	evs(m, ch.launches || []); evs(m, ch.docks || []);
-	for (c in m) {
-	ts = m[c].sort(num); n = ts.length; g = -1; mi = 0;
-	for (i = 0; i < n; i++) {
-		gap = i < n - 1 ? ts[i + 1] - ts[i] : ts[0] + 60 - ts[n - 1];
-		if (gap > g) { g = gap; mi = i; }
-	}
-	if (g <= 3) { WC.push(c >> 3); WB.push(c & 7); WS.push(0); WE.push(1e9); continue; }
-	st = (mi + 1) % n; u = [];
-	for (k = 0; k < n; k++) { idx = (st + k) % n; u.push(ts[idx] + (idx < st ? 60 : 0)); }
-	st = 0;
-	for (k = 1; k <= n; k++) {
-		if (k === n || u[k] - u[k - 1] > 3) { WC.push(c >> 3); WB.push(c & 7); WS.push(u[st] - 1.5); WE.push(u[k - 1] + 1.5); st = k; }
-	}
-	}
-}
-function nrm(a) {
-	var l = ln(a[0], a[1], a[2]);
-	if (l > 1e-9) { a[0] /= l; a[1] /= l; a[2] /= l; } else { a[0] = 1; a[1] = a[2] = 0; }
-	return l;
-}
-function cp(d, o, s, p, n) { while (n--) d[o + n] = s[p + n]; }
-function vel(a, t, o, k) {
-	var i;
-	ch.state(a, t - .0667, so); cp(o, k, so.p, 0, 3);
-	ch.state(a, t - .0333, so); for (i = 0; i < 3; i++) o[k + i] = (so.p[i] - o[k + i]) * 30;
-}
-function st(a, t) { ch.state(a, t, so); cp(u4, 0, so.p, 0, 3); cp(q1, 0, so.q, 0, 4); }
-function hitPrep(si, ok) {
-	var s = CS[si], o = si * 14, r = si * 24, ty = tyOf(s.to), T = TY[ty], sc = T.scale, k, i, e, f, h, c, v, sm = T.cls === 'S';
-	var tl = core.wrap(s.t0 + du(s)), n = rnd(16 * si + 2, 1);
-	st(s.to, tl); vel(s.to, tl, HB, r + 6);
-	for (i = 0; i < 3; i++) u1[i] = SC[o + i];
-	v = core.hit(T, u4, q1, u1, si, hp, sh.build(ty), ok);
-	cp(HB, r + 21, hp, 0, 3); cp(HB, r, hp, 3, 3);
-	h = T.height / 2; c = T.beam / 2;
-	u1[0] = 0; u1[1] = hp[7] / (h * h); u1[2] = hp[8] / (c * c); nrm(u1);
-	qrot(q1, 0, u1, 0, HB, r + 3);
-	k = s.kind; n = sm ? 1 + (3 * n | 0) : k === 1 ? 4 + (3 * n | 0) : k === 2 ? 5 + (4 * n | 0) : k === 3 ? 2 + (3 * n | 0) : 1 + (3 * n | 0);
-	e = HB[r + 3]; f = HB[r + 4]; h = HB[r + 5];
-	if (M.abs(h) < .9) { u1[0] = f; u1[1] = -e; u1[2] = 0; } else { u1[0] = 0; u1[1] = h; u1[2] = -f; }
-	nrm(u1); cp(HB, r + 18, u1, 0, 3);
-	HB[r + 9] = tl; HB[r + 10] = n; HB[r + 11] = T.len * sc; HB[r + 12] = ty; HB[r + 13] = s.kind; HB[r + 17] = sm;
-	if (s.hit === 1 && T.cls < 'S') for (i = 0; i < 3; i++) { SC[o + 9 + i] += HB[r + i] - SC[o + 6 + i]; SC[o + 6 + i] = HB[r + i]; }
-	return v;
-}
-function fr(sp, m, t) {
-	for (var j = 0, B, a; j < NK; j++) { B = BV[j]; a = age(t, B[3]); if (B[0] === sp && a < B[5] && a >= B[168 + m * 16]) return 1; }
-}
-function gfix(si) {
-	var s = CS[si], o = si * 14, k = s.kind, f = s.from, g, a = [], j;
-	if (!SC[o + 12]) return;
-	g = gl[tyOf(f)][k];
-	for (j = 0; j < g.length; j++) if (!fr(f, g[j].mo, s.t0)) a.push(j);
-	if (a.length === g.length) return;
-	if (!a.length) SC[o + 12] = 0;
-	else { j = a[s.gun % a.length]; gp(f, k, j, s.t0, SC, o); gp(f, k, j, k === 1 ? s.t0 + du(s) : s.t0 + ((s.n || 1) - 1) * SG[si], SC, o + 3); }
-}
-function mcOf(ty) {
-	var m = MC[ty], T = TY[ty], me, n, v, k, i, p, mt, j, g, d, x;
-	if (m) return m;
-	me = sh.build(ty); n = core.nmods(T, me); m = MC[ty] = new Float64Array(224); p = me.pos; mt = (T.engines || []).concat(gl[ty][0], gl[ty][1], gl[ty][2], gl[ty][3]);
-	for (v = 0; v < me.n; v++) {
-	k = core.mod(T, me, v) * 4; m[k + 3]++;
-	for (j = 0; j < mt.length; j++) {
-		g = mt[j];
-		for (d = i = 0; i < 3; i++) { x = p[v * 3 + i] - g.p[i]; d += x * x; }
-		if (!(d >= g.d)) { g.d = d; g.mo = k >> 2; }
-	}
-	for (i = 0; i < 3; i++) m[k + i] += p[v * 3 + i];
-	}
-	for (k = 0; k < n; k++) {
-	for (i = 0; i < 3; i++) m[k * 4 + i] /= m[k * 4 + 3] || 1;
-	for (j = 0; j < 3; j++) m[140 + k * 3 + j] = me.mh[k * 3 + j];
-	i = m[112 + k] = me.ma ? me.ma[k] : m[k * 4 + 3];
-	if (i > m[109]) m[109] = i;
-	}
-	m[104] = n; m[105] = core.coreMod(T, me);
-	return m;
-}
-function freeMod(B, bi, mc, m, h, fo) {
-	var p = 168 + m * 16, sp = B[0], sc = TY[B[1]].scale, big = B[6], tm = B[3] + fo, c = m * 4, k = mc[105] * 4, g = 140 + m * 3, i, w, l, x, y, z, s, a, e, f, hm = 1;
-	st(sp, tm); vel(sp, tm, B, p + 1);
-	for (i = 0; i < 3; i++) { u1[i] = mc[c + i] - h[i]; u2[i] = mc[c + i] - mc[k + i]; u5[i] = -u1[i] * sc; }
-	nrm(u1); nrm(u2);
-	for (x = i = 0; i < 3; i++) { u1[i] += u2[i]; x += u1[i] * u2[i]; }
-	for (x = M.min(0, x), i = 0; i < 3; i++) u1[i] -= x * u2[i];
-	nrm(u1);
-	w = (1 - mc[112 + m] / mc[109]) * (.85 + .3 * rnd(bi * 64 + m, 43));
-	w = big ? M.min(12, 8 + 4 * w) : M.min(20, 4 + 16 * w);
-	qrot(q1, 0, u1, 0, u6, 0);
-	for (i = 0; i < 3; i++) { u7[i] = w * u1[i]; u6[i] *= w; u8[i] = mc[g + i] * sc; hm = M.max(hm, u8[i]); u8[i] *= u8[i]; }
-	x = u5[1] * u7[2] - u5[2] * u7[1]; y = u5[2] * u7[0] - u5[0] * u7[2]; z = u5[0] * u7[1] - u5[1] * u7[0];
-	u7[0] = x / M.max(1, (u8[1] + u8[2]) / 3); u7[1] = y / M.max(1, (u8[0] + u8[2]) / 3); u7[2] = z / M.max(1, (u8[0] + u8[1]) / 3);
-	qrot(q1, 0, u2, 0, u8, 0);
-	z = B[p + 3]; y = clamp(z + u6[2], -2, 2) - z; u6[2] = y;
-	x = ln(u8[0], u8[1], 0); l = ln(u6[0], u6[1], 0); w = big ? M.sqrt(M.max(0, w * w - y * y)) : M.max(l, -y * u8[2] / x);
-	if (x > 1e-6 && l > 1e-6) {
-	i = u6[0] / l; k = u6[1] / l; e = u8[0] / x; f = u8[1] / x; l = i * e + k * f; a = M.min(1, -y * u8[2] / (x * w));
-	if (l < a) {
-	i -= l * e; k -= l * f; l = ln(i, k, 0); s = M.sqrt(1 - a * a);
-	i = l > 1e-6 ? a * e + s * i / l : e; k = l > 1e-6 ? a * f + s * k / l : f;
-	}
-	u6[0] = i * w; u6[1] = k * w;
-	}
-	B[p + 1] += u6[0]; B[p + 2] += u6[1]; B[p + 3] = z + y;
-	x = M.max(0, u6[0] * u8[0] + u6[1] * u8[1] + u6[2] * u8[2]);
-	s = M.min(M.max(nrm(u7), DG), .95 * x / hm);
-	qrot(q1, 0, u7, 0, B, p + 4);
-	B[p + 7] = s;
-	for (i = 0; i < 3; i++) u2[i] = mc[c + i] * sc;
-	qrot(q1, 0, u2, 0, B, p + 8);
-	for (i = 0; i < 3; i++) B[p + 8 + i] += u4[i];
-	cp(B, p + 11, q1, 0, 4); B[p] = fo;
-}
-function sn(ty, x) { cp(u2, 0, u3, 0, 3); return core.snap(TY[ty], sh.build(ty), u2, at, x); }
-function kPrep(j) {
-	var B = BV[j], bi = KB[j], b = ch.booms[bi], sp = b.ship, ty = tyOf(sp), sc = TY[ty].scale, big = b.size > 1, mc = mcOf(ty), nm = mc[104];
-	var i, k, n = 0, u, lw = big ? 12.1 : 2.1, r0, r, ar = ch.arrivals || [], d = 30, m, p, D0, s, z, sm = 0;
-	for (i = 0; i < N; i++) {
-	s = CS[i];
-	if (!(s.k && s.hit && s.to === sp && HB[i * 24 + 10] > 0)) continue;
-	u = age(b.t, HB[i * 24 + 9]); u = u > 59.94 ? 60 - u : -u;
-	if (u < -lw || n > 15) continue;
-	for (k = n++; k > 0 && KR[k - 1] > u; k--) { KR[k] = KR[k - 1]; KI[k] = KI[k - 1]; }
-	KR[k] = u; KI[k] = i;
-	}
-	r0 = n && KR[0] < 0 ? KR[0] : 0; D0 = -r0;
-	for (i = 0; i < ar.length; i++) if (ar[i].ship === sp) { u = age(ar[i].t, b.t); if (u > .01 && u < d) d = u; }
-	B[0] = sp; B[1] = ty; B[2] = nm; B[3] = core.wrap(b.t + r0); B[4] = D0; B[5] = D0 + d; B[6] = big; B[8] = n;
-	for (m = 0; m < 26; m++) { B[168 + m * 16] = 1e9; at[m] = m < nm; }
-	for (i = 0; i < n; i++) {
-	r = KI[i] * 24; p = 16 + i * 8; u = KR[i] - r0;
-	m = hitPrep(KI[i], at);
-	B[p] = u; cp(B, p + 1, HB, r, 3); cp(B, p + 4, HB, r + 6, 3);
-	B[p + 7] = big ? 25 + 30 * rnd(bi * 64 + i, 31) : 10 + 12.5 * rnd(bi * 64 + i, 31);
-	cp(u3, 0, HB, r + 21, 3);
-	if (m === mc[105]) m = sn(ty, m);
-	fx.K.push({si:KI[i],ship:sp,tl:HB[r+9],x:HB[r],y:HB[r+1],z:HB[r+2],m:m});
-	if (m >= 0) { at[m] = 0; freeMod(B, bi, mc, m, u3, u < D0 ? u : D0); }
-	}
-	for (k = 0; k < 3; k++) u3[k] = n ? HB[KI[n - 1] * 24 + 21 + k] : 0;
-	for (i = 0, k = 0; k < nm; k++) i += at[k];
-	i = i < 4 ? 0 : M.min(2 + (3 * rnd(256 * bi + 3, 1) | 0), i - 3);
-	for (; i > 0; i--) {
-	m = sn(ty, mc[105]);
-	if (m < 0) break;
-	at[m] = 0; freeMod(B, bi, mc, m, u3, D0);
-	}
-	st(sp, B[3] + D0); vel(sp, B[3] + D0, B, 155); B[157] = clamp(B[157], -2, 2);
-	u2[0] = u2[1] = u2[2] = 0;
-	for (m = 0; m < nm; m++) if (at[m]) {
-	sm += mc[m * 4 + 3]; for (i = 0; i < 3; i++) u2[i] += mc[m * 4 + i] * mc[m * 4 + 3];
-	}
-	for (i = 0; i < 3; i++) u1[i] = u2[i] / sm * sc;
-	cp(B, 158, u1, 0, 3); qrot(q1, 0, u1, 0, B, 148);
-	for (i = 0; i < 3; i++) B[148 + i] += u4[i];
-	cp(B, 151, q1, 0, 4);
-	z = 2 * rnd(bi * 64 + 60, 40) - 1; u = TP * rnd(bi * 64 + 60, 41); r = M.sqrt(1 - z * z);
-	B[144] = r * M.cos(u); B[145] = r * M.sin(u); B[146] = z;
-	B[147] = ((big ? 1.3 : 4) + (big ? 2.7 : 8) * rnd(bi * 64 + 61, 42)) * DG;
-}
-function prep() {
-	if (ready) return 1;
-	if (bt < TY.length) { sh.build(bt++); return 0; }
-	var end = step + 48, tot = N + NB, k, i, m, t;
-	while (step < end && step < tot) {
-	if (step < N) shotPrep(step); else boomPrep(step - N);
-	step++;
-	}
-	if (step >= tot) {
-	if (step < tot + 2 * NK) {
-		k = step++ - tot;
-		if (k & 1) kPrep(k >> 1); else mcOf(tyOf(ch.booms[KB[k >> 1]].ship));
-		return 0;
-	}
-	for (end = sc + 24; sc < end && sc < N; sc++) if (HB[sc * 24 + 10] > 0 && !CS[sc].k) {
-		k = CS[sc].to; t = mcOf(tyOf(k));
-		for (m = 0; m < 26; m++) at[m] = m < t[104] && !fr(k, m, HB[sc * 24 + 9]);
-		hitPrep(sc, at);
-	}
-	if (sc < N) return 0;
-	for (i = 0; i < N; i++) { if (HB[i * 24 + 10] > 0) HL.push(i); gfix(i); }
-	HL.sort(function (p, q) { return HB[p * 24 + 9] - HB[q * 24 + 9]; });
-	NH = HL.length;
-	waves(); ready = 1; return 1;
-	}
-	return 0;
-}
-var HK = [1, .85, .55, 1, .55, .18, .9, .35, .1, .5, .12, .05];
-function heat(u) {
-	var i = u < .4 ? 0 : u < 1 ? 3 : 6, k = i ? i > 3 ? M.min(1, (u - 1) / 1.5) : (u - .4) / .6 : u * 2.5, j;
-	for (j = 0; j < 3; j++) hc[j] = lp(HK[i + j], HK[i + 3 + j], k);
-}
+function lp(a,b,f) { return a + (b - a) * f; }
+function nrm(a) { var l=ln(a[0],a[1],a[2]); if (l>1e-9) { a[0]/=l; a[1]/=l; a[2]/=l; } else { a[0]=1; a[1]=a[2]=0; } return l;}
+function cp(d,o,s,p,n) { while (n--) d[o + n]=s[p + n]; }
+function r3(r,k) { return rnd(r,k) + rnd(r,k + 1) + rnd(r,k + 2) - 1.5; }
+function xr(c,x,row) { var o=row * 16; XA.push(CS[R[o + 13]].to,c,x,RT[row],R[o + 13],R[o + 14],R[o + 3],R[o + 4],R[o + 5]); }
+function crow(r,p,nv,vv,tl,n,len,ty,k,sm2,slow,spread) { cp(HB,r,p,0,3); cp(HB,r + 3,nv,0,3); cp(HB,r + 6,vv,0,3); if (abs(nv[2])<.9) { u1[0]=nv[1]; u1[1]=-nv[0]; u1[2]=0; } else { u1[0]=0; u1[1]=nv[2]; u1[2]=-nv[1]; } nrm(u1); cp(HB,r + 18,u1,0,3); HB[r + 9]=tl; HB[r + 10]=n; HB[r + 11]=len; HB[r + 12]=ty; HB[r + 13]=k; HB[r + 17]=sm2; HB[r + 14]=slow; HB[r + 15]=spread;}
+function v() { return new F8(3); }
+function lists(n) { for (var a=[]; n--;) a.push([]); return a; }
+function init(c) { var i,j,g,l,k,s,n; core=O81B.core; rnd=core.rnd; age=core.age; wrap=core.wrap; qrot=core.qrot; qmul=core.qmul; qaxis=core.qaxis; sstep=core.sstep; clamp=core.clamp; R5=core.R5; ch=c.choreo; sh=c.ships; TY=sh.types; DM=O81B.choreoData.D; n=nsh=ch.N; CS=ch.shots; N=CS.length; NB=ch.booms.length; L=fx.L=new F4(NL * 16); S=fx.S=new F4(NS * 12); WW=fx.W=new F4(1296); CP=fx.C=new F4(9600); nl=ns=nc=fx.nl=fx.ns=fx.nc=fx.nw=0; fx.K=[]; so={}; gl=[]; gi=[]; MB=[]; RM=[]; TI=[]; for (i=0; i<TY.length; i++) { g=TY[i].guns; l=lists(4); k=lists(4); for (j=0; j<g.length; j++) { l[g[j].kind].push(g[j]); k[g[j].kind].push(j); } gl.push(l); gi.push(k); g=TY[i].engines; MB[i]=TY[i].cls==='S' ? 0 : g.length + TY[i].guns.length; for (RM[i]=j=0; j<g.length; j++) RM[i]=mx(RM[i],g[j].r); } for (i=0; i<n; i++) TI[i]=sh.index[ch.roster[i].type] | 0; SC=fx.SC=new F4(N * 14 + 1); SG=new F4(N + 1); BC=new F4(NB * 14 + 1); RO=fx.RO=new I4(N + 1).fill(-1); SY=fx.SY=new F4(2 * N); for (NR=i=0; i<N; i++) { s=CS[i]; SG[i]=s.kind===0 ? .04 + .16 * rnd(i,1) : s.kind===2 ? .09 : mn(.07,du(s) / s.n); if (s.hit) { RO[i]=NR; NR+=s.n; } } R=fx.R=new F4(NR * 16 + 16); RT=new F8(NR); RS=new F8(NR); RU=new F4(NR * 6); MX=new F4(N * 48).fill(NaN); HB=new F8((N + 8) * 24); hid=fx.hid=new U8(n); HL=[]; NH=0; MC=[]; WL=[]; LA=[]; LM=[]; bm=[]; BV=fx.BV=[]; BD=fx.BD=[]; LF=fx.LF=new F8(8 * n).fill(-1); NF=new U8(n); XA=[]; CA=[]; MA=[]; MK=X=CD=null; NM=0; XO=fx.XO=new I4(n + 1).fill(-1); CDO=fx.CDO=new I4(n + 1).fill(-1); DK=fx.DK=new I4(n); FD=fx.FD=new F4(4 * n); G=fx.G=new F4(3072); fx.ng=0; PL=lists(n); SS=lists(n); TO=lists(n); LH=lists(n); ch.launches.concat(ch.arrivals).forEach(function (e) { SS[e.ship].push(e.t); }); ch.booms.forEach(function (b) { if (b.br===1 && b.size>0) bm[b.ship]=b.t; }); step=bt=ready=ps=rI=rK=0; rl=null; WC.length=WB.length=WS.length=WE.length=0;}
+function pz(i,t,o) { ch.state(i,t,o); o.cs=0; var B=BD[i],a,k; if (!B) return; a=age(t,B[0]); if (a>=B[1]) return; qaxis(B[12],B[13],B[14],B[15] * a,ta,0); qmul(ta,0,B,8,tq,0); qrot(tq,0,B,16,u8,0); for (k=0; k<3; k++) o.p[k]=B[2 + k] + B[5 + k] * a - u8[k]; for (k=0; k<4; k++) o.q[k]=tq[k]; o.cs=a>=B[20] ? 2 : B[19];}
+function vel(a,t,o,k) { var i; pz(a,t - .0667,so); cp(o,k,so.p,0,3); pz(a,t - .0333,so); for (i=0; i<3; i++) o[k + i]=(so.p[i] - o[k + i]) * 30;}
+function st(a,t) { pz(a,t,so); cp(u4,0,so.p,0,3); cp(q1,0,so.q,0,4); }
+function gp(i,k,gun,t,o,oo) { var ty=TI[i],l=gl[ty][k]; pz(i,t,so); wp(so.p,so.q,0,l.length ? l[gun % l.length].p : DX,TY[ty].scale); cp(o,oo,wv,0,3);}
+function s0f(i,t) { var l=SS[i],k,b=0,m=61,a; for (k=0; k<l.length; k++) { a=age(t,l[k]); if (a<m) { m=a; b=l[k]; } } return b;}
+function gn(si) { var s=CS[si],k=s.kind,gb=k===1 ? s.t0 + du(s) : s.t0 + (s.n - 1) * SG[si]; gp(s.from,k,s.gun,k===1 ? gb : s.t0,SC,si * 14); gp(s.from,k,s.gun,gb,SC,si * 14 + 3); return gb;}
+function gather(si) { var s=CS[si],n=s.n,t0=s.t0,j,b=RO[si],r; gn(si); if (b<0) return; for (j=0; j<n; j++) { r=b + j; RT[r]=wrap(t0 + j * SG[si] + s.dur); RS[r]=s0f(s.to,RT[r]); R[r * 16 + 13]=si; R[r * 16 + 14]=j; R[r * 16 + 6]=RT[r]; PL[s.to].push(r); }}
+function cmp(a,b) { return RS[a] - RS[b] || age(RT[a],RS[a]) - age(RT[b],RS[b]) || R[a * 16 + 13] - R[b * 16 + 13] || R[a * 16 + 14] - R[b * 16 + 14]; }
+function mk(t,k,i,m,life,size,par,seed,p,d) { MA.push([t,k,i,m,life,size,par,seed,p[0],p[1],p[2],d[0],d[1],d[2]]); }
+function add(c,d) { var k=cC.length; while (k && cC[k - 1]>c) k--; if (k && cC[k - 1]===c) cD[k - 1]+=d; else { cC.splice(k,0,c); cD.splice(k,0,d); }}
+function co(c) { return c<g0 ? Tc.guns[c] : Tc.engines[c - g0]; }
+function cmo(c) { return c<mb ? co(c).mo : c - mb; }
+function cd3(a,b) { return ln(a[0] - b[0],a[1] - b[1],a[2] - b[2]) * Tc.scale; }
+function locate(s,si,j,tl) { var sc=Tc.scale,rr=16 * si + j,e,p,x,hq,g=si * 14,f=s.n>1 ? j / (s.n - 1) : 0; if (mob>=0) pz(s.to,tl,so); else ch.state(s.to,tl,so); cp(u4,0,so.p,0,3); cp(q1,0,so.q,0,4); for (e=0; e<3; e++) { u1[e]=lp(SC[g + e],SC[g + 3 + e],f); u2[e]=u1[e] - u4[e]; } q2[0]=-q1[0]; q2[1]=-q1[1]; q2[2]=-q1[2]; q2[3]=q1[3]; qrot(q2,0,u2,0,gv,0); for (e=0; e<3; e++) gv[e]/=sc; cp(dh,0,gv,0,3); nrm(dh); cK=-1; gm=0; md=2; if (sm) md=s.kind===2 ? 1 : s.kind===1 || !s.kind && TY[TI[s.from]].cls!=='S' ? 0 : 2; else if (s.na) { md=s.kind===2 ? 1 : 0; cK=s.a[md ? j % s.na : 0]; gm=cmo(cK); if (!at[gm]) md=3; } if (md===2) { x=mx(R5.SPR[0],R5.SPR[1] * Tc.len * sc) / sc; Pc[0]=(SY[2 * si]=(rnd(16 * si,64) - .5) * .9 * Tc.len) + 2 * x * r3(rr,66); Pc[1]=0; Pc[2]=(SY[2 * si + 1]=(rnd(16 * si,65) - .5) * .9 * Tc.beam) + 2 * x * r3(rr,69); } else if (sm) { core.hit(Tc,u4,q1,u1,si,hp,me,at); cp(Pc,0,hp,0,3); } else if (cK<mb) { p=co(cK).cp; for (e=0; e<3; e++) Pc[e]=p[e] + (md<3) * R5.JIT / sc * (2 * rnd(rr,60 + e) - 1) / 1.732; } else for (e=0; e<3; e++) Pc[e]=me.mc[3 * gm + e] + me.mh[3 * gm + e] * (dh[e] + .25 * (2 * rnd(rr,60 + e) - 1)); if (md===3) gm=core.snap(Tc,me,Pc,at,-1); else if (md<2 && cK>=mb) { one[gm]=1; core.snap(Tc,me,Pc,one,-1); one[gm]=0; } for (e=0; e<3; e++) uu[e]=Pc[e] - gv[e]; nrm(uu); hq=core.ray(Tc,me,at,gv,Pc,md===2 ? Tc.len : 12 / sc,ro); res=md===2 && !hq ? 0 : s.up ? 1 : 2; for (e=0; e<3; e++) { Xp[e]=hq ? ro[e] : Pc[e]; nn[e]=hq && (md===2 || cd3(Xp,Pc)<8) ? ro[3 + e] : dh[e]; } if (nn[0] * uu[0] + nn[1] * uu[1] + nn[2] * uu[2]>0) for (e=0; e<3; e++) nn[e]=-nn[e]; if (res===2 && md===2) gm=ro[6];}
+function damage(s,D) { var c,m,d,x,y,a,b,nm=me.mods.length; cC.length=cD.length=0; if (sm) { add(0,1); return; } if (md===1) { for (c=0; c<mb; c++) DD[c]=at[cmo(c)] ? cd3(Bp,co(c).cp) : 1e9; for (m=0; m<nm; m++) { d=1e9; if (at[m]) { for (c=0; c<mb; c++) if (cmo(c)===m && DD[c]<d) d=DD[c]; for (x=a=0; a<3; a++) { y=mx(0,abs(Bp[a] - me.mc[3 * m + a]) - me.mh[3 * m + a]); x+=y * y; } if (sq(x) * Tc.scale<mn(d,R5.REACH)) for (a=me.mods[m],b=m + 1<nm ? me.mods[m + 1] : me.n; a<b; a++) d=mn(d,ln(Bp[0] - me.pos[3 * a],Bp[1] - me.pos[3 * a + 1],Bp[2] - me.pos[3 * a + 2]) * Tc.scale); } DD[mb + m]=d; } for (c=0; c<ncm; c++) if (DD[c]<=R5.REACH) add(c,D * mn(1,DD[c]<R5.FULL ? 1 : R5.FULL * R5.FULL / DD[c] / DD[c])); return; } d=md===0 ? (s.kind===1 ? 2 * D : D / s.n) : 1.5 * D / s.n; if (md===0) { add(cK,d); if (cK<mb) add(mb + gm,d); return; } add(mb + gm,d); for (b=-1,x=R5.NEAR,c=0; c<mb; c++) { y=cd3(Xp,co(c).cp); if (y<=x && at[cmo(c)]) { x=y; b=c; } } if (b>=0) add(b,d);}
+function apply(row,s,si,j) { var o=row * 16,i=s.to,tl=RT[row],k,c,x,b,m,rr=16 * si + j; for (k=0; k<cC.length; k++) { dm[cC[k]]+=cD[k]; CA.push(row,cC[k],cD[k]); R[o + 9]+=cD[k]; } for (k=0; k<cC.length; k++) { c=cC[k]; m=c - mb; x=sm || dm[c]>=hpA[c] ? 2 : 1; if (m>=0 && m!==cor && !sm && (dm[c]>=2 * hpA[c] || sx[c]===2 && (s.kind===1 || s.kind===2) && md<2 && gm===m)) x=3; if (x<=sx[c]) continue; sx[c]=x; xr(c,x,row); if (x<2) continue; NF[i]=1; if (x===3) { at[m]=0; TO[i].push(m,row); for (b=0; b<mb; b++) if (cmo(b)===m && sx[b]<3) { sx[b]=3; xr(b,3,row); if (b>=g0) ze=b; } } else if (c<g0) mk(tl,6,i,cmo(c),R5.WOUND,8,0,rr,co(c).cp,nn); else if (c<mb) { ze=c; mk(tl,5,i,cmo(c),R5.VENTE,15 + 25 * rnd(rr,74),1,rr,co(c).cp,DX); } else if (m!==cor) { cp(u3,0,u5,0,3); if (m!==gm) { one[m]=1; core.snap(Tc,me,u3,one,-1); one[m]=0; } mk(tl,6,i,m,R5.WOUND,10,0,rr,u3,nn); } }}
+function round(row) { var o=row * 16,si=R[o + 13],j=R[o + 14],s=CS[si],i=s.to,rr=16 * si + j,sc=Tc.scale,tl=RT[row],e,h,a,b,c,z,f=i * 8,dl=Tc.shield[1] - Tc.height / 2; R[o + 6]=tl; R[o + 8]=-1; if (lostT>=0) { R[o + 15]=1; return; } locate(s,si,j,tl); ze=-1; R[o + 7]=res; h=lp(R5.BH[0],R5.BH[1],rnd(rr,72)) / sc; if (res===2 && md===1) { one[gm]=1; cp(Bp,0,Pc,0,3); core.snap(Tc,me,Bp,one,-1); one[gm]=0; z=core.snap.v * 3; for (e=0; e<3; e++) u3[e]=me.nrm[z + e]; if (u3[0] * dh[0] + u3[1] * dh[1] + u3[2] * dh[2]<0) cp(u3,0,dh,0,3); } for (e=0; e<3; e++) { u5[e]=res && (res===1 || md===2) ? Xp[e] : res ? Pc[e] : 0; u7[e]=res===1 ? Xp[e] - dl * uu[e] : res===2 && md===1 ? Bp[e]=Pc[e] + h * u3[e] : res ? u5[e] : Pc[e]; } cp(R,o + 3,u7,0,3); cp(R,o + 10,u5,0,3); cp(RU,row * 6,uu,0,3); cp(RU,row * 6 + 3,nn,0,3); qrot(q1,0,u7,0,u6,0); for (e=0; e<3; e++) R[o + e]=u4[e] + u6[e] * sc; if (!res) return; if (res===1) { mk(tl,md===2 ? 1 : s.kind===2 ? 2 : 0,i,-1,R5.FLR,md===2 ? 12 : s.kind===2 ? 45 : 8,0,rr,u7,[-uu[0],-uu[1],-uu[2]]); return; } damage(s,DM[s.dmg]); apply(row,s,si,j); R[o + 8]=md<2 ? cK : mb + gm; mk(tl,4,i,gm,R5.HOT,4 + 6 * rnd(rr,73),0,rr,u5,nn); if (!sm && /[24]/.test(Tc.role[gm])) mk(tl,5,i,gm,R5.VENT,15 + 25 * rnd(rr,74),0,rr,u5,nn); LM[i]=gm; LH[i].push(row); if (LH[i].length>3) LH[i].shift(); if (sm) { lostT=tl; LF[f + 1]=3; } else { for (a=b=c=0; c<e0; c++) a+=sx[g0 + c]<2; for (c=0; c<g0; c++) b+=sx[c]<2; if (!a && mob<0) { mob=LF[f + 2]=tl; z=ze>=g0 ? Tc.engines[ze - g0].p[2] : 0; LF[f + 4]=(z<0 ? -1 : 1) * R5.COAST[Tc.cls==='L' ? 0 : 1] * clamp(abs(z) / (Tc.beam / 2),.3,1); post(i); BD[i][1]=60; } if (!b && fpt<0) fpt=LF[f + 3]=tl; if (sx[mb + cor]>=2 || !a && !b) { lostT=tl; LF[f + 1]=sx[mb + cor]>=2 ? 1 : 2; } } if (lostT>=0) LF[f]=lostT;}
+function resolve() { var cnt=0,row,k; while (rI<nsh && cnt<16) { if (!rl) { if (!PL[rI].length) { rI++; continue; } rl=PL[rI].sort(cmp); rK=0; rg=-1; Tc=TY[TI[rI]]; me=sh.build(TI[rI]); sm=Tc.cls==='S'; g0=sm ? 0 : Tc.guns.length; e0=sm ? 0 : Tc.engines.length; mb=g0 + e0; ncm=mb + me.mods.length; cor=core.coreMod(Tc,me); for (k=0; k<ncm; k++) hpA[k]=sm ? 1 : k<g0 ? R5.HPM : k<mb ? R5.HPE : me.hp[k - mb]; XO[rI]=XA.length / 9; CDO[rI]=CA.length / 3; } if (rK>=rl.length) { rI++; rl=null; continue; } row=rl[rK++]; if (RS[row]!==rg) { rg=RS[row]; dm.fill(0); sx.fill(0); at.fill(1); lostT=mob=fpt=-1; } round(row); cnt++; } return rI>=nsh;}
+function finalize() { var i,k,x,y,n=nsh,sp,row,T,fz=[]; X=fx.X=new F8(XA); CD=fx.CD=new F4(CA); fx.ncd=CA.length / 3; fx.nx=XA.length / 9; fx.nr=NR; XO[n]=XA.length / 9; CDO[n]=CA.length / 3; for (i=n; i--;) { if (XO[i]<0) XO[i]=XO[i + 1]; if (CDO[i]<0) CDO[i]=CDO[i + 1]; } for (i=0; i<n; i++) { T=TY[TI[i]]; if (LF[i * 8]<0 && bm[i]!==undefined && T.cls!=='S') { LF[i * 8]=bm[i]; LF[i * 8 + 1]=4; } for (k=0; ch.spans[i] && k<ch.spans[i].length; k++) { sp=(y=ch.spans[i][k]).si; for (x=RO[sp],row=x + CS[sp].n; x>=0 && x<row && R[x * 16 + 7]!==1; x++); if (x>=0 && x<row) { row=x * 16; cp(u5,0,R,row + 3,3); mk(R[row + 6],3,i,-1,R5.FLR,mx(30,.35 * T.len * T.scale),0,16 * sp,u5,[-RU[row * .375],-RU[row * .375 + 1],-RU[row * .375 + 2]]); fz.push(i,R[row + 6],y.d); } } } MA=MA.filter(function (q) { for (k=0; k<fz.length; k+=3) if (q[1]<3 && q[2]===fz[k]) { if ((x=age(q[0],fz[k + 1]))>1e-6 && x<fz[k + 2]) return 0; if (x>1e-6 && (x=age(fz[k + 1],q[0]))<q[4]) q[4]=x; } return 1; }); MA.sort(function (a,b) { return a[0] - b[0]; }); NM=MA.length; MK=new F8(NM * 14 + 14); for (i=0; i<NM; i++) MK.set(MA[i],i * 14); MA=[];}
+function mcOf(ty) { var m=MC[ty],T=TY[ty],me,n,v,k,i,p; if (m) return m; me=sh.build(ty); n=core.nmods(T,me); m=MC[ty]=new F8(224); p=me.pos; for (v=0; v<me.n; v++) { k=core.mod(T,me,v) * 4; m[k + 3]++; for (i=0; i<3; i++) m[k + i]+=p[v * 3 + i]; } for (k=0; k<n; k++) { for (i=0; i<3; i++) { m[k * 4 + i]/=m[k * 4 + 3] || 1; m[140 + k * 3 + i]=me.mh[k * 3 + i]; } i=m[112 + k]=me.ma[k]; if (i>m[109]) m[109]=i; } m[104]=n; m[105]=core.coreMod(T,me); return m;}
+function freeMod(B,mc,m,h,fo) { var p=168 + m * 16,sp=B[0],sc=TY[B[1]].scale,big=B[6],tm=B[3] + fo,c=m * 4,k=mc[105] * 4,g=140 + m * 3,i,w,l,x,y,z,s,a,e,f,hm=1,cap=R5.CAP[big ? 0 : 1]; st(sp,tm); vel(sp,tm,B,p + 1); for (i=0; i<3; i++) { u1[i]=mc[c + i] - h[i]; u2[i]=mc[c + i] - mc[k + i]; u5[i]=-u1[i] * sc; } nrm(u1); nrm(u2); for (x=i=0; i<3; i++) { u1[i]+=u2[i]; x+=u1[i] * u2[i]; } for (x=mn(0,x),i=0; i<3; i++) u1[i]-=x * u2[i]; nrm(u1); w=(1 - mc[112 + m] / mc[109]) * (.85 + .3 * rnd(sp * 64 + m,43)); w=big ? mn(12,8 + 4 * w) : mn(20,4 + 16 * w); qrot(q1,0,u1,0,u6,0); for (i=0; i<3; i++) { u7[i]=w * u1[i]; u6[i]*=w; u8[i]=mc[g + i] * sc; hm=mx(hm,u8[i]); u8[i]*=u8[i]; } x=u5[1] * u7[2] - u5[2] * u7[1]; y=u5[2] * u7[0] - u5[0] * u7[2]; z=u5[0] * u7[1] - u5[1] * u7[0]; u7[0]=x / mx(1,(u8[1] + u8[2]) / 3); u7[1]=y / mx(1,(u8[0] + u8[2]) / 3); u7[2]=z / mx(1,(u8[0] + u8[1]) / 3); qrot(q1,0,u2,0,u8,0); z=B[p + 3]; y=clamp(z + u6[2],-2,2) - z; u6[2]=y; x=ln(u8[0],u8[1],0); l=ln(u6[0],u6[1],0); w=big ? sq(mx(0,w * w - y * y)) : mx(l,-y * u8[2] / x); if (!big) w=mn(w,sq(mx(0,cap * cap - y * y))); if (x>1e-6 && l>1e-6) { i=u6[0] / l; k=u6[1] / l; e=u8[0] / x; f=u8[1] / x; l=i * e + k * f; a=mn(1,-y * u8[2] / (x * w)); if (l<a) { i-=l * e; k-=l * f; l=ln(i,k,0); s=sq(1 - a * a); i=l>1e-6 ? a * e + s * i / l : e; k=l>1e-6 ? a * f + s * k / l : f; } u6[0]=i * w; u6[1]=k * w; } B[p + 1]+=u6[0]; B[p + 2]+=u6[1]; B[p + 3]=z + y; x=mx(0,u6[0] * u8[0] + u6[1] * u8[1] + u6[2] * u8[2]); s=mn(mx(nrm(u7),DG),.95 * x / hm); qrot(q1,0,u7,0,B,p + 4); B[p + 7]=s; for (i=0; i<3; i++) u2[i]=mc[c + i] * sc; qrot(q1,0,u2,0,B,p + 8); for (i=0; i<3; i++) B[p + 8 + i]+=u4[i]; cp(B,p + 11,q1,0,4); B[p]=fo;}
+function post(i) { var ty=TI[i],T=TY[ty],mc=mcOf(ty),f=i * 8,tb=LF[f],tm=LF[f + 2],tz=tb>=0 ? tb : tm,t0=tm>=0 ? tm : tb,d=30,ar=ch.arrivals,big=T.cls==='L' ? 0 : 2,sc=T.scale,B,k,m,u,n=0,ts=LF[f + 1]<4 ? TO[i] : [],rows=LH[i],row,r,lc=u5; for (k=0; k<ar.length; k++) if (ar[k].ship===i) { u=age(ar[k].t,tz); if (u>.01 && u<d) d=u; } BD[i]=null; st(i,t0); vel(i,t0,u6,0); u6[2]=clamp(u6[2],-2,2); BD[i]=B=new F8(24); B[0]=t0; B[1]=age(tz,t0) + d; B[19]=tm>=0 ? 1 : 2; B[20]=tb>=0 ? age(tb,t0) : 1e9; cp(B,5,u6,0,3); cp(B,8,q1,0,4); if (tm>=0) { u7[0]=u7[2]=0; u7[1]=1; B[15]=LF[f + 4] * DG; } else { u7[0]=u7[1]=u7[2]=0; for (k=0; k<3; k++) B[16 + k]=(lc[k]=mc[mc[105] * 4 + k]) * sc; for (m=0; m<rows.length; m++) { row=rows[m]; for (k=0; k<3; k++) { u1[k]=R[row * 16 + 3 + k] - lc[k]; u2[k]=RU[row * 6 + k]; } u7[0]+=u1[1] * u2[2] - u1[2] * u2[1]; u7[1]+=u1[2] * u2[0] - u1[0] * u2[2]; u7[2]+=u1[0] * u2[1] - u1[1] * u2[0]; } k=rows.length ? R[row * 16 + 13] * 16 + R[row * 16 + 14] : 0; if (ln(u7[0],u7[1],u7[2])<1e-6) { u7[2]=2 * rnd(k,40) - 1; u=TP * rnd(k,41); r=sq(1 - u7[2] * u7[2]); u7[0]=r * M.cos(u); u7[1]=r * M.sin(u); } B[15]=lp(R5.HULK[big],R5.HULK[big + 1],rnd(k,76)) * DG; } nrm(u7); qrot(q1,0,u7,0,B,12); qrot(q1,0,B,16,u8,0); for (k=0; k<3; k++) B[2 + k]=u4[k] + u8[k]; LF[f + 5]=abs(B[15]) / DG; LF[f + 7]=wrap(tz + d); if (tb<0) return; t0=ts.length ? RT[ts[1]] : tb; BV[i]=B=new F8(584); WL.push(i); B[0]=i; B[1]=ty; B[2]=mc[104]; B[3]=t0; B[4]=age(tb,t0); B[5]=age(tz,t0) + d; B[6]=big<1; for (m=0; m<26; m++) B[168 + m * 16]=1e9; LF[f + 6]=t0; for (k=0; k<ts.length; k+=2) { row=ts[k + 1]; cp(u3,0,R,row * 16 + 3,3); freeMod(B,mc,ts[k],u3,age(RT[row],t0)); } if (LF[f + 1]<3 && LM[i]!==undefined && /[24]/.test(T.role[LM[i]])) { m=LM[i]; st(i,tb); vel(i,tb,u6,0); for (k=0; k<3; k++) u7[k]=mc[m * 4 + k] * sc; qrot(q1,0,u7,0,u8,0); for (k=0; k<3; k++) u8[k]+=u4[k]; LA.push(i,tb,u8[0],u8[1],u8[2]); k=N + LA.length / 5 - 1; HL.push(k); u7[0]=u7[1]=0; u7[2]=1; crow(k * 24,u8,u7,u6,tb,10 + (rnd(i * 16 + 13,78) * 7 | 0),mn(375,2 * mx(mc[140 + m * 3],mc[141 + m * 3],mc[142 + m * 3]) * sc),ty,0,1,.25,3.1416); }}
+function chipRow(si) { var s=CS[si],b=RO[si],j,h=-1,T=TY[TI[s.to]],c=rnd(16 * si + 2,1),k=s.kind; if (b<0) return; for (j=0; j<s.n && h<0; j++) if (R[(b + j) * 16 + 7]===2 && !R[(b + j) * 16 + 15]) h=b + j; if (h<0) return; pz(s.to,RT[h],so); cp(u5,0,RU,h * 6 + 3,3); qrot(so.q,0,u5,0,u6,0); cp(u8,0,R,h * 16,3); vel(s.to,RT[h],u7,0); crow(si * 24,u8,u6,u7,RT[h],T.cls==='S' ? 1 + (3 * c | 0) : k===1 ? 4 + (3 * c | 0) : k===2 ? 5 + (4 * c | 0) : k===3 ? 2 + (3 * c | 0) : 1 + (3 * c | 0),T.len * T.scale,TI[s.to],k,T.cls==='S',0,0); HL.push(si);}
+function shotPrep(si) { var s=CS[si],o=si * 14,k=s.kind,a,l=k>=0 && k<=3 ? gl[TI[s.from]][k] : 0; gn(si); SC[o + 12]=0; if (!l || !l.length) return; if (NF[s.from] && MB[TI[s.from]] && cs(s.from,gi[TI[s.from]][k][s.gun % l.length],s.t0)>1) return; SC[o + 12]=TY[TI[s.from]].scale || 1; a=TY[TI[s.to]].shield; SC[o + 13]=1.5 * mx(a[0],a[1],a[2]) * TY[TI[s.to]].scale;}
+function boomPrep(bi) { var b=ch.booms[bi],o=bi * 14,ty=TY[TI[b.ship]],k; ch.state(b.ship,b.t - .0667,so); BC[o + 3]=so.p[0]; BC[o + 4]=so.p[1]; BC[o + 5]=so.p[2]; ch.state(b.ship,b.t - .0333,so); for (k=0; k<3; k++) { BC[o + 3 + k]=(so.p[k] - BC[o + 3 + k]) / .0334; BC[o + k]=so.p[k] + BC[o + 3 + k] * .0333; } for (k=0; k<4; k++) BC[o + 6 + k]=so.q[k]; BC[o + 10]=ty.len * ty.scale * .5; BC[o + 12]=b.t; BC[o + 13]=b.size;}
+function evs(m,l) { var i,k; for (i=0; i<l.length; i++) { k=l[i].carrier * 8 + (l[i].bay & 7); (m[k]=m[k] || []).push(wrap(l[i].t)); }}
+function waves() { var m={},i,c,k,ts,n,g,mi,gap,st,u,idx; evs(m,ch.launches || []); evs(m,ch.docks || []); for (c in m) { ts=m[c].sort(function (a,b) { return a - b; }); n=ts.length; g=-1; mi=0; for (i=0; i<n; i++) { gap=i<n - 1 ? ts[i + 1] - ts[i] : ts[0] + 60 - ts[n - 1]; if (gap>g) { g=gap; mi=i; } } if (g<=3) { WC.push(c >> 3); WB.push(c & 7); WS.push(0); WE.push(1e9); continue; } st=(mi + 1) % n; u=[]; for (k=0; k<n; k++) { idx=(st + k) % n; u.push(ts[idx] + (idx<st ? 60 : 0)); } st=0; for (k=1; k<=n; k++) { if (k===n || u[k] - u[k - 1]>3) { WC.push(c >> 3); WB.push(c & 7); WS.push(u[st] - 1.5); WE.push(u[k - 1] + 1.5); st=k; } } }}
+function prep() { var end,i,tot=N + NB; if (ready) return 1; if (ps===0) { if (bt<TY.length) { sh.build(bt++); return 0; } ps=1; step=0; } if (ps===1) { for (end=step + 48; step<end && step<N; step++) gather(step); if (step>=N) ps=2; return 0; } if (ps===2) { if (resolve()) ps=3; return 0; } if (ps===3) { finalize(); ps=4; step=0; return 0; } if (ps===4) { if (step<nsh) { i=step++; if (LF[i * 8 + 1]!==3 && (LF[i * 8]>=0 || LF[i * 8 + 2]>=0)) post(i); return 0; } ps=5; step=0; } if (ps===5) { for (end=step + 48; step<end && step<tot; step++) { if (step<N) { shotPrep(step); chipRow(step); } else boomPrep(step - N); } if (step<tot) return 0; } HL.sort(function (p,q) { return HB[p * 24 + 9] - HB[q * 24 + 9]; }); NH=HL.length; waves(); ready=1; return 1;}
+function cs(i,c,t) { var k,a,s,x,r=0; csT=-1; if (!X) return 0; s=s0f(i,t); x=age(t,s); for (k=XO[i]; k<XO[i + 1]; k++) { a=k * 9; if (X[a + 1]===c && s0f(i,X[a + 3])===s && age(X[a + 3],s)<=x + 1e-9) { r=X[a + 2]; csT=X[a + 3]; } } return r;}
+function cd(i,c,t) { var k,s,x,r=0,w; if (!CD) return 0; s=s0f(i,t); x=age(t,s); for (k=CDO[i]; k<CDO[i + 1]; k++) { w=RT[CD[k * 3]]; if (CD[k * 3 + 1]===c && s0f(i,w)===s && age(w,s)<=x + 1e-9) r+=CD[k * 3 + 2]; } return r;}
+function heat(u) { var i=u<.4 ? 0 : u<1 ? 3 : 6,k=i ? i>3 ? mn(1,(u - 1) / 1.5) : (u - .4) / .6 : u * 2.5,j; for (j=0; j<3; j++) hc[j]=lp(HK[i + j],HK[i + 3 + j],k);}
 function pm(n) { return n * MP; }
-function cap(n) { n *= MP; return n > 30 ? 30 : n; }
-function flash(x, y, z, a, d, rm, k) {
-	if (a < 0 || a >= d) return;
-	var f = 1 - a / d;
-	pS(x, y, z, rm * (.6 + .4 * f), .95, .95, 1, k * f, 0, .7, 0);
-	pS(x, y, z, rm, 1, 1, 1, k * f * .8, 3, .9, 0);
-}
-function gas(x, y, z, a, rm, km, gt, dur) {
-	var g, r, k, f;
-	if (a < 0 || a >= dur) return;
-	g = M.min(1, a / gt); r = rm * (.12 + .88 * eo(g));
-	f = 1 - a / dur; k = km * sstep(0, .15, a) * f * (.3 + .7 * f);
-	heat(a);
-	pS(x, y, z, r, hc[0], hc[1], hc[2], k * .62, 4);
-	pS(x, y, z, r * .55, hc[0], hc[1], hc[2], k * .38, 4);
-}
-function dirv(bi, m, out) {
-	var z = rnd(bi * 64 + m, 5) * 2 - 1, p = rnd(bi * 64 + m, 4) * TP, r = M.sqrt(1 - z * z);
-	out[0] = r * M.cos(p); out[1] = r * M.sin(p); out[2] = z;
-}
-function blast(x, y, z, ab, r, lf, km) {
-	var u = ab / lf, f = 1 - u, g = ab < .12 ? 1 : 1 - sstep(.12, .45, ab), h = M.min(1, ab / .4), rc = M.min(30, r * .5);
-	if (u >= 1) return;
-	pS(x, y, z, r * 3, 1, .6, .25, km * .4 * sstep(0, .15, ab) * (1 - sstep(.5, 1, u)), 4);
-	pS(x, y, z, r * (.55 + .45 * eo(M.min(1, ab / .25))), 1, .45, .1, km * .85 * sstep(0, .06, ab) * (1 - sstep(.45, 1, u)), 4);
-	pS(x, y, z, r * 1.7, 1, .4, .08, km * .45 * sstep(0, .08, ab) * f, 0, .5, 0);
-	pS(x, y, z, rc, 1, lp(.92, .55, h), lp(.65, .12, h), km * .9 * g * (ab < .12 ? 1 - ab * 3.2 : .6), 4);
-}
-function wreck(F, j) {
-	var B = BV[j], wa = age(F.t, B[3]), D0 = B[4], sp = B[0], ty = TY[B[1]], sc = ty.scale, big = B[6], nm = B[2], n = B[8], km = big && F.cssW < 500;
-	var i, m, p, o, ab = wa - D0, a, x, y, z, w, mc = MC[B[1]];
-	if (wa >= B[5]) return;
-	hid[sp] = 1;
-	for (i = 0; i < n; i++) {
-	p=16+i*8;a=wa-B[p];
-	if(a<0||a>=.9)continue;
-	x = B[p + 1] + B[p + 4] * a * .5; y = B[p + 2] + B[p + 5] * a * .5; z = B[p + 3] + B[p + 6] * a * .5;
-	blast(x, y, z, a, B[p + 7], .5 + .4 * rnd(sp * 64 + i, 7), km ? B[p] < D0 ? .6 : .54 : 1);
-	}
-	if (fx.nw >= 6) return;
-	if (ab < 0) { cp(u3, 0, F.P, sp * 3, 3); cp(q1, 0, F.Q, sp * 4, 4); }
-	else {
-	qaxis(B[144], B[145], B[146], B[147] * ab, ta, 0); qmul(ta, 0, B, 151, q1, 0);
-	cp(u1, 0, B, 158, 3); qrot(q1, 0, u1, 0, u2, 0);
-	for (i = 0; i < 3; i++) u3[i] = B[148 + i] + B[155 + i] * ab - u2[i];
-	}
-	if (far(u3[0], u3[1], u3[2], ty.len * sc + 25 * wa + 100, F)) return;
-	o = fx.nw++ * 216;
-	WW[o] = sp; WW[o + 1] = B[1]; WW[o + 2] = nm; WW[o + 3] = ab < 0 ? F.AL[sp] : clamp((B[5] - wa) / 4, 0, 1); WW[o + 4] = ab >= 0; WW[o + 5] = F.tm[sp];
-	for (m = 0; m < nm; m++) {
-	w = o + 8 + m * 8; p = 168 + m * 16; a = wa - B[p];
-	if (a < 0) { cp(WW, w, u3, 0, 3); cp(WW, w + 4, q1, 0, 4); WW[w + 3] = 0; continue; }
-	qaxis(B[p + 4], B[p + 5], B[p + 6], B[p + 7] * a, ta, 0); qmul(ta, 0, B, p + 11, tq, 0);
-	for (i = 0; i < 3; i++) u1[i] = mc[m * 4 + i] * sc;
-	qrot(tq, 0, u1, 0, u2, 0);
-	for (i = 0; i < 3; i++) WW[w + i] = B[p + 8 + i] + B[p + 1 + i] * a - u2[i];
-	cp(WW, w + 4, tq, 0, 4); WW[w + 3] = clamp(1 - a / 6, 0, 1) * sstep(0, .25, a);
-	}
-}
-function chip(F, si, r, j, a) {
-	var b = si * 32 + j, kd = HB[r + 13], sm = HB[r + 17], th = .873 * rnd(b, 21), ph = TP * rnd(b, 22), s = M.sin(th);
-	var c1 = M.cos(ph) * s, c2 = M.sin(ph) * s, ct = M.cos(th), vs = 15 + 45 * rnd(b, 23), i, o, x, y, z, q, e, f, g, h, pc;
-	e = HB[r + 3]; f = HB[r + 4]; g = HB[r + 5]; h = HB[r + 18];
-	u1[0] = ct * e + c1 * h + c2 * (f * HB[r + 20] - g * HB[r + 19]);
-	u1[1] = ct * f + c1 * HB[r + 19] + c2 * (g * h - e * HB[r + 20]);
-	u1[2] = ct * g + c1 * HB[r + 20] + c2 * (e * HB[r + 19] - f * h);
-	x = HB[r] + (HB[r + 6] + vs * u1[0]) * a; y = HB[r + 1] + (HB[r + 7] + vs * u1[1]) * a;
-	z = HB[r + 2] + clamp(HB[r + 8] + vs * u1[2], -2, 2) * a;
-	if (far(x, y, z, 60, F)) return;
-	g = 2 * rnd(b, 24) - 1; ph = TP * rnd(b, 25); h = M.sqrt(1 - g * g);
-	qaxis(h * M.cos(ph), h * M.sin(ph), g, TP * rnd(b, 27) + (30 + 150 * rnd(b, 26)) * DG * a, q2, 0);
-	q = rnd(b, 30); o = nc++ * 16; pc = TY[HB[r + 12]].paint;
-	CP[o] = x; CP[o + 1] = y; CP[o + 2] = z;
-	CP[o + 3] = sm ? M.max(3, HB[r + 11] * (.07 + .09 * q)) : kd === 0 ? 6 + 4 * q : 6 + (kd === 3 ? 16 : 24) * q * q;
-	cp(CP, o + 4, q2, 0, 4); cp(CP, o + 8, pc, 0, 3);
-	CP[o + 11] = clamp(1 - a / 1.5, 0, 1); CP[o + 12] = clamp((10 - a) / 4, 0, 1); CP[o + 13] = rnd(b, 31) * 4 | 0; CP[o + 14] = si; CP[o + 15] = j;
-}
+function cap(n) { n*=MP; return n>30 ? 30 : n; }
+function flash(x,y,z,a,d,rm,k) { if (a<0 || a>=d) return; var f=1 - a / d; pS(x,y,z,rm * (.6 + .4 * f),.95,.95,1,k * f,0,.7,0); pS(x,y,z,rm,1,1,1,k * f * .8,3,.9,0);}
+function gas(x,y,z,a,rm,km,gt,dur) { var g,r,k,f; if (a<0 || a>=dur) return; g=mn(1,a / gt); r=rm * (.12 + .88 * eo(g)); f=1 - a / dur; k=km * sstep(0,.15,a) * f * (.3 + .7 * f); heat(a); pS(x,y,z,r,hc[0],hc[1],hc[2],k * .62,4); pS(x,y,z,r * .55,hc[0],hc[1],hc[2],k * .38,4);}
+function dirv(bi,m,out) { var z=rnd(bi * 64 + m,5) * 2 - 1,p=rnd(bi * 64 + m,4) * TP,r=sq(1 - z * z); out[0]=r * M.cos(p); out[1]=r * M.sin(p); out[2]=z;}
+function fb(B,mc,m,a,sc) { var p=168 + m * 16,i,q=so.q; qaxis(B[p + 4],B[p + 5],B[p + 6],B[p + 7] * a,ta,0); qmul(ta,0,B,p + 11,q,0); for (i=0; i<3; i++) nn[i]=mc[m * 4 + i] * sc; qrot(q,0,nn,0,uu,0); for (i=0; i<3; i++) so.p[i]=B[p + 8 + i] + B[p + 1 + i] * a - uu[i];}
+function wreck(F,sp) { var B=BV[sp],wa=age(F.t,B[3]),D0=B[4],ty=TY[B[1]],sc=ty.scale,nm=B[2],mc=MC[B[1]],ab=wa - D0,m,p,o,a,w,dk=0; if (wa>=B[5]) return; hid[sp]=1; if (fx.nw>=6) return; pz(sp,F.t,so); cp(u3,0,so.p,0,3); cp(q1,0,so.q,0,4); if (far(u3[0],u3[1],u3[2],ty.len * sc + 25 * wa + 100,F)) return; o=fx.nw++ * 216; WW[o]=sp; WW[o + 1]=B[1]; WW[o + 2]=nm; WW[o + 3]=ab<0 ? F.AL[sp] : clamp((B[5] - wa) / 4,0,1); WW[o + 4]=ab>=0; WW[o + 5]=F.tm[sp]; for (m=0; m<nm; m++) { w=o + 8 + m * 8; p=168 + m * 16; a=wa - B[p]; if (ab>=0 || a>=0 || cs(sp,MB[B[1]] + m,F.t)>1) dk |= 1 << m; if (a<0) { cp(WW,w,u3,0,3); cp(WW,w + 4,q1,0,4); WW[w + 3]=0; continue; } fb(B,mc,m,a,sc); cp(WW,w,so.p,0,3); cp(WW,w + 4,so.q,0,4); WW[w + 3]=clamp(1 - a / 6,0,1) * sstep(0,.25,a); } WW[o + 6]=dk; WW[o + 7]=(ab>=0 ? 1 : 0) | (so.cs===1 ? 2 : 0);}
+function chip(F,si,r,j,a) { var b=si * 32 + j,kd=HB[r + 13],sm=HB[r + 17],th=(HB[r + 15] || .873) * rnd(b,21),ph=TP * rnd(b,22),s=M.sin(th); var c1=M.cos(ph) * s,c2=M.sin(ph) * s,ct=M.cos(th),vs=HB[r + 14] ? 5 + 10 * rnd(b,23) : 15 + 45 * rnd(b,23),i,o,x,y,z,q,e,f,g,h,pc; e=HB[r + 3]; f=HB[r + 4]; g=HB[r + 5]; h=HB[r + 18]; u1[0]=ct * e + c1 * h + c2 * (f * HB[r + 20] - g * HB[r + 19]); u1[1]=ct * f + c1 * HB[r + 19] + c2 * (g * h - e * HB[r + 20]); u1[2]=ct * g + c1 * HB[r + 20] + c2 * (e * HB[r + 19] - f * h); x=HB[r] + (HB[r + 6] + vs * u1[0]) * a; y=HB[r + 1] + (HB[r + 7] + vs * u1[1]) * a; z=HB[r + 2] + clamp(HB[r + 8] + vs * u1[2],-2,2) * a; if (far(x,y,z,60,F)) return; g=2 * rnd(b,24) - 1; ph=TP * rnd(b,25); h=sq(1 - g * g); qaxis(h * M.cos(ph),h * M.sin(ph),g,TP * rnd(b,27) + (30 + 150 * rnd(b,26)) * DG * a,q2,0); q=rnd(b,30); o=nc++ * 16; pc=TY[HB[r + 12]].paint; CP[o]=x; CP[o + 1]=y; CP[o + 2]=z; CP[o + 3]=sm ? mx(3,HB[r + 11] * (.07 + .09 * q)) : kd===0 ? 6 + 4 * q : 6 + (kd===3 ? 16 : 24) * q * q; cp(CP,o + 4,q2,0,4); cp(CP,o + 8,pc,0,3); CP[o + 11]=clamp(1 - a / 1.5,0,1); CP[o + 12]=clamp((10 - a) / 4,0,1); CP[o + 13]=rnd(b,31) * 4 | 0; CP[o + 14]=si; CP[o + 15]=j;}
 function tlk(k) { return HB[HL[k] * 24 + 9]; }
-function chips(F) {
-	var t = age(F.t, 0), lo = 0, hi = NH, e, k, i, a, j, r, n0, cn;
-	nc = 0;
-	while (lo < hi) { k = (lo + hi) >> 1; if (tlk(k) <= t) lo = k + 1; else hi = k; }
-	e = lo ? lo - 1 : NH - 1;
-	for (k = 0; k < NH; k++) {
-	i = (e - k + NH) % NH; a = age(t, tlk(i));
-	if (a >= 10) break;
-	r = HL[i] * 24; n0 = HB[r + 10]; cn = F.tier === 0 ? (n0 + 1) >> 1 : n0;
-	for (j = 0; j < cn; j++) { if (nc >= 600) return; chip(F, HL[i], r, j, a); }
-	}
-}
-function boom(F, bi) {
-	if (BKI[bi] >= 0) return;
-	var o = bi * 14, a = age(F.t, BC[o + 12]), sz = BC[o + 13], x, y, z, i, m, hl, nc, sp, k, f, g, R;
-	if (a >= (sz ? 4.6 : 2.1)) return;
-	x = BC[o] + BC[o + 3] * .5 * a; y = BC[o + 1] + BC[o + 4] * .5 * a; z = BC[o + 2] + BC[o + 5] * .5 * a;
-	hl = BC[o + 10];
-	if (sz === 0) {
-	R = 22 * M.sqrt(hl / 30); R = pm(R < 24 ? 24 : R > 30 ? 30 : R);
-	flash(x, y, z, a, .06, cap(14), .95);
-	gas(x, y, z, a, R, .55, .5, 1.5);
-	if (a < 1.2) {
-		nc = 12 + ((rnd(bi, 3) * 8) | 0); if (F.tier === 0) nc >>= 1;
-		g = a / 1.2; f = eo(g);
-		for (m = 0; m < nc; m++) {
-		dirv(bi, m, bv); sp = pm(30 + 40 * rnd(bi * 64 + m, 6)) * f;
-		heat(a * .5); k = .6 * (1 - g * g);
-		pS(x + bv[0] * sp, y + bv[1] * sp, z + bv[2] * sp, pm(1.3), hc[0], hc[1], hc[2], k, 2);
-		}
-	}
-	return;
-	}
-}
-function aim(si, s, o, j, n) {
-	var f = n > 1 ? j / (n - 1) : 0, sx = lp(SC[o], SC[o + 3], f), sy = lp(SC[o + 1], SC[o + 4], f), ex = lp(SC[o + 6], SC[o + 9], f), ey = lp(SC[o + 7], SC[o + 10], f), dx, dy, l2, m;
-	if (!s.hit) {
-	dx = ex - sx; dy = ey - sy; l2 = ln(dx, dy, 0) || 1;
-	m = SC[o + 13] * (rnd(si, 2) < .5 ? -1 : 1) / l2;
-	ex -= dy * m; ey += dx * m;
-	}
-	ap[0] = sx; ap[1] = sy; ap[2] = lp(SC[o + 2], SC[o + 5], f); ap[3] = ex; ap[4] = ey; ap[5] = lp(SC[o + 8], SC[o + 11], f);
-}
-function laser(F, si, s, a, o, cn) {
-	var n = s.n || 1, d = du(s), gap = SG[si], j, ab, sx, sy, sz, ex, ey, ez, dx, dy, dz, D, sp, dt, hd, tl, ux, uy, uz, f;
-	var len, c = TC, i3 = F.tm[s.from] * 3, r, g, b;
-	r = .5 + .5 * c[i3]; g = .5 + .5 * c[i3 + 1]; b = .5 + .5 * c[i3 + 2];
-	for (j = 0; j < n; j++) {
-	ab = a - j * gap;
-	if (ab < 0) break;
-	if (ab > d + 3) continue;
-	aim(si, s, o, j, n);
-	sx = ap[0]; sy = ap[1]; sz = ap[2]; ex = ap[3]; ey = ap[4]; ez = ap[5];
-	dx = ex - sx; dy = ey - sy; dz = ez - sz; D = ln(dx, dy, dz) || 1;
-	sp = D / d; dt = s.hit ? D : D + sp * .4;
-	len = sp * .03; if (len < pm(6)) len = pm(6);
-	hd = sp * ab; tl = hd - len;
-	if (ab < .04) pS(sx, sy, sz, pm(3), .9, .95, 1, .8 * (1 - ab / .04), 3, .8, 0);
-	if (s.hit && ab >= d && ab < d + .26) {
-		f = ab - d;
-		if (cn) { if (f < .06) pS(ex, ey, ez, pm(3), 1, .6, .3, .8 * (1 - f / .06), 2, .6, 0); }
-		else if (f < .06) pS(ex, ey, ez, pm(4), r, g, b, .9, 3, .9, 0);
-		else pS(ex, ey, ez, pm(3), c[i3], c[i3 + 1], c[i3 + 2], .5 * (1 - (f - .06) / .2), 0, .5, 0);
-	}
-	if (tl >= dt) continue;
-	if (hd > dt) hd = dt;
-	if (tl < 0) tl = 0;
-	ux = dx / D; uy = dy / D; uz = dz / D;
-	if (cn) pL(sx + ux * hd, sy + uy * hd, sz + uz * hd, sx + ux * tl, sy + uy * tl, sz + uz * tl, pm(1.8), .8, 1, .8, .6, .9, .25, .1, 1);
-	else pL(sx + ux * hd, sy + uy * hd, sz + uz * hd, sx + ux * tl, sy + uy * tl, sz + uz * tl, pm(3.2), .8, 1, 1, 1, c[i3] * .9, c[i3 + 1] * .9, c[i3 + 2] * .9, 1);
-	}
-}
-function rail(si, s, a, o) {
-	var d = du(s), f, r, p, gx, gy, gz, ad, dx, dy, dz, D, k;
-	if (a < d) {
-	f = a / d; gx = lp(SC[o], SC[o + 3], f); gy = lp(SC[o + 1], SC[o + 4], f); gz = lp(SC[o + 2], SC[o + 5], f);
-	r = pm(3 + 6 * f); p = .7 + .3 * M.sin(a * 20 + si);
-	pS(gx, gy, gz, r, .624, .78, 1, .4 * p, 0, .4, 0);
-	pS(gx, gy, gz, r * .4, .8, .9, 1, .15 * p, 0, .7, 0);
-	return;
-	}
-	ad = a - d; gx = SC[o + 3]; gy = SC[o + 4]; gz = SC[o + 5];
-	if (ad < .16) {
-	k = ad < .04 ? 1 : 1 - (ad - .04) / .12; r = cap(12);
-	pS(gx, gy, gz, r * (.7 + .3 * k), .95, .9, 1, .95 * k, 0, .8, 0);
-	pS(gx, gy, gz, r, .95, .9, 1, .8 * k, 3, .9, 0);
-	}
-	if (ad < .3) {
-	k = ad / .3; r = pm(20) * eo(k);
-	pS(gx, gy, gz, r / .9 + 1, .7, .65, 1, .35 * (1 - k), 1, .9, .08);
-	}
-	if (ad < .6) {
-	dx = SC[o + 6] - gx; dy = SC[o + 7] - gy; dz = SC[o + 8] - gz; D = ln(dx, dy, dz);
-	if (D > 1) {
-		k = pm(300) / D + 1;
-		pL(gx, gy, gz, gx + dx * k, gy + dy * k, gz + dz * k, pm(3.5), .6, .55, .5, 1, .4, .35, .8, .55 * M.pow(1 - ad / .6, 1.5));
-	}
-	}
-	if (s.hit && ad < .06) flash(SC[o + 6], SC[o + 7], SC[o + 8], ad, .06, cap(6), .9);
-}
-function bz(u, a, b, c, d, e, f, g, h, i) {
-	var v = 1 - u, p = v * v, q = 2 * u * v, r = u * u;
-	bv[0] = p * a + q * d + r * g; bv[1] = p * b + q * e + r * h; bv[2] = p * c + q * f + r * i;
-}
-function rpos(ab, d) {
-	var e = ab > d ? ab - d : 0;
-	if (ab < 0) ab = 0;
-	bz(ab > d ? 1 : ab / d, rk[0], rk[1], rk[2], rk[3], rk[4], rk[5], rk[6], rk[7], rk[8]);
-	bv[0] += rk[9] * e; bv[1] += rk[10] * e; bv[2] += rk[11] * e;
-}
-function rocket(si, s, a, o) {
-	var n = s.n || 1, d = du(s), j, ab, f, gx, gy, gz, tx, ty, tz, dx, dy, dz, l2, D, off, cx, cy, cz, e, fb, tf, x, y, z, ai, g;
-	for (j = 0; j < n; j++) {
-	ab = a - j * .09;
-	if (ab < 0) break;
-	if (ab > d + 1.4) continue;
-	f = n > 1 ? j / (n - 1) : 0;
-	gx = lp(SC[o], SC[o + 3], f); gy = lp(SC[o + 1], SC[o + 4], f); gz = lp(SC[o + 2], SC[o + 5], f);
-	tx = lp(SC[o + 6], SC[o + 9], f); ty = lp(SC[o + 7], SC[o + 10], f); tz = lp(SC[o + 8], SC[o + 11], f);
-	dx = tx - gx; dy = ty - gy; dz = tz - gz;
-	l2 = ln(dx, dy, 0) || 1; D = ln(l2, dz, 0) || 1;
-	off = D * (.06 + .06 * rnd(si * 16 + j, 4)) * ((j & 1) ? 1 : -1);
-	cx = (gx + tx) / 2 - dy / l2 * off; cy = (gy + ty) / 2 + dx / l2 * off; cz = (gz + tz) / 2;
-	rk[0] = gx; rk[1] = gy; rk[2] = gz; rk[3] = cx; rk[4] = cy; rk[5] = cz; rk[6] = tx; rk[7] = ty; rk[8] = tz;
-	rk[9] = 2 * (tx - cx) / d; rk[10] = 2 * (ty - cy) / d; rk[11] = 2 * (tz - cz) / d;
-	e = s.hit ? d : d + .5;
-	if (ab < e) {
-		fb = ab > d ? 1 - (ab - d) / .5 : 1;
-		rpos(ab, d); x = bv[0]; y = bv[1]; z = bv[2];
-		rpos(ab - pm(10) * d / D, d);
-		pL(x, y, z, bv[0], bv[1], bv[2], pm(2.2), 1, 1, .85, .6, 1, .5, .2, .9 * fb);
-		pS(x, y, z, pm(3), 1, .9, .7, .9 * fb, 2);
-		pS(x, y, z, pm(8), 1, .55, .25, .5 * fb, 0, .4, 0);
-	}
-	if (ab < e + .8) {
-		tf = ab > d ? 1 - (ab - d) / (e - d + .8) : 1;
-		rpos(ab < e ? ab : e, d); x = bv[0]; y = bv[1]; z = bv[2];
-		rpos(ab - .8, d);
-		pL(x, y, z, bv[0], bv[1], bv[2], pm(1.6), .9, .8, .6, .45, .5, .35, .25, .4 * tf);
-	}
-	if (s.hit && ab >= d && ab < d + .4) {
-		ai = ab - d; g = ai / .4;
-		flash(tx, ty, tz, ai, .1, cap(10), .9);
-		pS(tx, ty, tz, pm(3 + 21 * (eo(g))), 1, .6, .3, .6 * (1 - g), 1, .85, .08);
-	}
-	}
-}
-function build(F) {
-	var t = F.t, i, j, n = F.n, dd, s, a, o, ty, es, en, ds, al, thr, len, x, y, z, w, c, k, bs, b, ar, lc, ar2;
-	nl = 0; ns = 0; fx.nw = 0; fx.nc = 0; hid.fill(0);
-	TC = F.team; MP = F.mpp > 0 ? F.mpp : 1.9;
-	for (i = 0; i < n; i++) {
-	if (!(F.V[i] > 0)) continue;
-	ty = TY[F.ty[i]]; es = ty.engines; ds = F.DS[i]; al = F.AL[i];
-	if (far(F.P[i * 3], F.P[i * 3 + 1], F.P[i * 3 + 2], (26.4 * RM[F.ty[i]] + .5 * ty.len) * ds * 1.2, F)) continue;
-	thr = M.pow(clamp(F.TH[i], 0, 1), .8);
-	qrot(F.Q, i * 4, DX, 0, t2, 0);
-	for (j = 0; j < es.length; j++) {
-		en = es[j]; if (fr(i, en.mo, t)) continue;
-		wp(F.P, F.Q, i, en.p, ds);
-		x = wv[0]; y = wv[1]; z = wv[2];
-		len = 2 * en.r * (8 + 52 * thr) * ds * .22; lc = .6 * ty.len * ds;
-		len = len * (.25 + .75 * thr); if (len > lc) len = lc;
-		w = en.r * ds * .9;
-		if (F.D && F.mpp) {
-		dd = F.D - z; if (!(dd > 1)) dd = 1;
-		lc = (ty.cls === 'L' ? 3.6 : ty.cls === 'M' ? 2.7 : 1.8) * F.mpp * dd / F.D;
-		if (w > lc) w = lc;
-		}
-		k = al * (.3 + .7 * thr); lc = .55 + .45 * thr;
-		pL(x, y, z, x + t2[0] * len, y + t2[1] * len, z + t2[2] * len, w, 1, .95 * lc, .95 * lc, lc, .225, .25, .475, k);
-		lc = w * 1.5; if (lc > en.r * ds * 1.6) lc = en.r * ds * 1.6;
-		pS(x, y, z, lc, .7, .75, 1, .3 * k, 0, .4, 0);
-	}
-	}
-	if (!ready) { fx.nl = nl; fx.ns = ns; return; }
-	fx.nc = 0;
-	for (i = 0; i < N; i++) {
-	s = CS[i]; a = age(t, s.t0);
-	if (a > s.dur + (s.n || 1) * .2 + 3) continue;
-	o = i * 14;
-	if (!SC[o + 12]) continue;
-	if (s.kind === 0) laser(F, i, s, a, o, 0);
-	else if (s.kind === 1) rail(i, s, a, o);
-	else if (s.kind === 2) rocket(i, s, a, o);
-	else laser(F, i, s, a, o, 1);
-	}
-	for (i = 0; i < NB; i++) boom(F, i);
-	for (i = 0; i < NK; i++) wreck(F, i);
-	chips(F); fx.nc = nc;
-	for (i = 0; i < WC.length; i++) {
-	c = WC[i]; if (!(F.V[c] > 0)) continue;
-	a = age(t, WS[i]); dd = WE[i] - WS[i];
-	if (a >= dd) continue;
-	k = dd >= 60 ? .5 : .5 * sstep(0, .4, a) * sstep(0, .4, dd - a);
-	ds = F.DS[c]; b = (TY[F.ty[c]].bays || [])[WB[i]];
-	if (b) {
-		wp(F.P, F.Q, c, b.p, ds);
-		qrot(F.Q, c * 4, b.d, 0, t2, 0);
-		pS(wv[0] + t2[0] * 4, wv[1] + t2[1] * 4, wv[2] + t2[2] * 4, pm(12 * ds / 1.32), 1, .98, .92, k * .6, 4);
-		pS(wv[0], wv[1], wv[2], pm(5), 1, .98, .92, k * .4, 4);
-	}
-	}
-	ar = ch.arrivals || [];
-	for (i = 0; i < ar.length; i++) {
-	a = age(t, ar[i].t);
-	c = ar[i].ship;
-	if (a >= 1.5 || !(F.V[c] > 0)) continue;
-	k = sstep(0, .15, a); ds = F.DS[c]; ty = TY[F.ty[c]]; es = ty.engines;
-	qrot(F.Q, c * 4, DX, 0, t2, 0);
-	dd = ty.len * ds * .4; ar2 = .7 * k * (1 - sstep(.4, 1.5, a));
-	bs = .45 * k * (1 - sstep(.5, 1.5, a)); if (bs > .7 / es.length) bs = .7 / es.length;
-	for (j = 0; j < es.length; j++) {
-		en = es[j]; wp(F.P, F.Q, c, en.p, ds);
-		x = wv[0]; y = wv[1]; z = wv[2];
-		w = en.r * ds * .9; if (w > pm(2.5)) w = pm(2.5);
-		pL(x, y, z, x + t2[0] * dd, y + t2[1] * dd, z + t2[2] * dd, w, .9, .85, .85, 1, .3, .3, .7, ar2);
-		pS(x, y, z, pm(10), .85, .8, 1, bs, 4);
-		if (a < .3) pS(x, y, z, pm(4), 1, 1, 1, .9 * (1 - a / .3), 3, .8, 0);
-	}
-	}
-	fx.nl = nl; fx.ns = ns;
-}
-O81B.fx = fx;
-})();
+function chips(F) { var t=age(F.t,0),lo=0,hi=NH,e,k,i,a,j,r,n0,cn; nc=0; while (lo<hi) { k=(lo + hi) >> 1; if (tlk(k)<=t) lo=k + 1; else hi=k; } e=lo ? lo - 1 : NH - 1; for (k=0; k<NH; k++) { i=(e - k + NH) % NH; a=age(t,tlk(i)); if (a>=10) break; r=HL[i] * 24; n0=HB[r + 10]; cn=F.tier===0 ? (n0 + 1) >> 1 : n0; for (j=0; j<cn; j++) { if (nc>=600) return; chip(F,HL[i],r,j,a); } }}
+function marks(F) { var t=age(F.t,0),lo=0,hi=NM,e,k,a,o,sp,g=0,m,ty,x,y,z,B,w,v,sc,i,P,Q; for (k=0; k<F.n; k++) FD[k * 4 + 3]=9; fx.ng=0; if (!NM) return; while (lo<hi) { k=(lo + hi) >> 1; if (MK[k * 14]<=t) lo=k + 1; else hi=k; } e=lo ? lo - 1 : NM - 1; for (k=0; k<NM && g<256; k++) { o=(e - k + NM) % NM * 14; a=age(t,MK[o]); if (a>=12) break; sp=MK[o + 2]; ty=F.ty[sp]; m=MK[o + 3]; v=F.V[sp]>0; B=BV[sp]; w=B && age(t,B[3]); sc=TY[ty].scale; if (a>=MK[o + 4] || !v && (MK[o + 1]<4 || !B || w>=B[5])) continue; P=F.P; Q=F.Q; i=sp; if (m>=0 && B && cs(sp,MB[ty] + m,t)===3) { fb(B,MC[ty],m,w - B[168 + m * 16],sc); P=so.p; Q=so.q; i=0; } else if (!v) { pz(sp,F.t,so); P=so.p; Q=so.q; i=0; } cp(u1,0,MK,o + 8,3); wp(P,Q,i,u1,sc); if (far(wv[0],wv[1],wv[2],120,F)) continue; cp(u2,0,MK,o + 11,3); qrot(Q,i * 4,u2,0,u3,0); m=g++ * 12; cp(G,m,wv,0,3); cp(G,m + 6,u3,0,3); G[m + 3]=MK[o + 1]; G[m + 4]=a; G[m + 5]=MK[o + 5]; G[m + 9]=sp; G[m + 10]=MK[o + 6]; G[m + 11]=MK[o + 7]; if (MK[o + 1]<3 && FD[sp * 4 + 3]===9) { cp(FD,sp * 4,u2,0,3); FD[sp * 4 + 3]=a; } } fx.ng=g;}
+function boom(F,bi) { var o=bi * 14,a=age(F.t,BC[o + 12]),x,y,z,m,nc,sp,k,f,g,R; if (BC[o + 13] || a>=2.1) return; x=BC[o] + BC[o + 3] * .5 * a; y=BC[o + 1] + BC[o + 4] * .5 * a; z=BC[o + 2] + BC[o + 5] * .5 * a; R=22 * sq(BC[o + 10] / 30); R=pm(R<24 ? 24 : R>30 ? 30 : R); flash(x,y,z,a,.06,cap(14),.95); gas(x,y,z,a,R,.55,.5,1.5); if (a<1.2) { nc=12 + ((rnd(bi,3) * 8) | 0); if (F.tier===0) nc >>= 1; g=a / 1.2; f=eo(g); for (m=0; m<nc; m++) { dirv(bi,m,bv); sp=pm(30 + 40 * rnd(bi * 64 + m,6)) * f; heat(a * .5); k=.6 * (1 - g * g); pS(x + bv[0] * sp,y + bv[1] * sp,z + bv[2] * sp,pm(1.3),hc[0],hc[1],hc[2],k,2); } }}
+var ap=fx.ap=new F4(6);
+function rend(si,s,o,j) { var w=(RO[si] + j) * 16,f=s.n>1 ? j / (s.n - 1) : 0,sx=lp(SC[o],SC[o + 3],f),sy=lp(SC[o + 1],SC[o + 4],f),ex,ey,dx,dy,l2,m; ap[0]=sx; ap[1]=sy; ap[2]=lp(SC[o + 2],SC[o + 5],f); if (s.hit) { if (R[w + 15]) return -1; cp(ap,3,R,w,3); return R[w + 7]; } m=(si * 16 + j) * 3; if (MX[m]!==MX[m]) { pz(s.to,s.t0 + du(s) + j * SG[si],so); ex=so.p[0]; ey=so.p[1]; dx=ex - sx; dy=ey - sy; l2=ln(dx,dy,0) || 1; l2=SC[o + 13] * (rnd(si,2)<.5 ? -1 : 1) / l2; MX[m]=ex - dy * l2; MX[m + 1]=ey + dx * l2; MX[m + 2]=so.p[2]; } cp(ap,3,MX,m,3); return 0;}
+function laser(F,si,s,a,o,cn) { var n=s.n,d=du(s),gap=SG[si],j,ab,sx,sy,sz,ex,ey,ez,dx,dy,dz,D,sp,dt,hd,tl,ux,uy,uz,f,len,c=TC,i3=F.tm[s.from] * 3,r,g,b,mi; r=.5 + .5 * c[i3]; g=.5 + .5 * c[i3 + 1]; b=.5 + .5 * c[i3 + 2]; for (j=0; j<n; j++) { ab=a - j * gap; if (ab<0) break; if (ab>d + 3 || (mi=rend(si,s,o,j))<0) continue; sx=ap[0]; sy=ap[1]; sz=ap[2]; ex=ap[3]; ey=ap[4]; ez=ap[5]; dx=ex - sx; dy=ey - sy; dz=ez - sz; D=ln(dx,dy,dz) || 1; sp=D / d; dt=mi===0 ? D + sp * .4 : D; len=sp * .03; if (len<pm(6)) len=pm(6); hd=sp * ab; tl=hd - len; if (ab<.04) pS(sx,sy,sz,pm(3),.9,.95,1,.8 * (1 - ab / .04),3,.8,0); if (mi===2 && ab>=d && ab<d + .1) { f=ab - d; if (cn) { if (f<.06) pS(ex,ey,ez,pm(3),1,.6,.3,.8 * (1 - f / .06),2,.6,0); } else if (f<.06) pS(ex,ey,ez,pm(4),r,g,b,.9,3,.9,0); else pS(ex,ey,ez,pm(3),c[i3],c[i3 + 1],c[i3 + 2],.5 * (1 - (f - .06) / .04),0,.5,0); } if (tl>=dt) continue; if (hd>dt) hd=dt; if (tl<0) tl=0; ux=dx / D; uy=dy / D; uz=dz / D; if (cn) pL(sx + ux * hd,sy + uy * hd,sz + uz * hd,sx + ux * tl,sy + uy * tl,sz + uz * tl,pm(1.8),.8,1,.8,.6,.9,.25,.1,1); else pL(sx + ux * hd,sy + uy * hd,sz + uz * hd,sx + ux * tl,sy + uy * tl,sz + uz * tl,pm(3.2),.8,1,1,1,c[i3] * .9,c[i3 + 1] * .9,c[i3 + 2] * .9,1); }}
+function rail(si,s,a,o) { var d=du(s),f,r,p,gx,gy,gz,ad,dx,dy,dz,D,k,mi,ex,ey,ez; if (a<d) { f=a / d; gx=lp(SC[o],SC[o + 3],f); gy=lp(SC[o + 1],SC[o + 4],f); gz=lp(SC[o + 2],SC[o + 5],f); r=pm(3 + 6 * f); p=.7 + .3 * M.sin(a * 20 + si); pS(gx,gy,gz,r,.624,.78,1,.4 * p,0,.4,0); pS(gx,gy,gz,r * .4,.8,.9,1,.15 * p,0,.7,0); return; } ad=a - d; gx=SC[o + 3]; gy=SC[o + 4]; gz=SC[o + 5]; mi=rend(si,s,o,0); if (mi<0) return; ex=ap[3]; ey=ap[4]; ez=ap[5]; if (ad<.16) { k=ad<.04 ? 1 : 1 - (ad - .04) / .12; r=cap(12); pS(gx,gy,gz,r * (.7 + .3 * k),.95,.9,1,.95 * k,0,.8,0); pS(gx,gy,gz,r,.95,.9,1,.8 * k,3,.9,0); } if (ad<.3) { k=ad / .3; r=pm(20) * eo(k); pS(gx,gy,gz,r / .9 + 1,.7,.65,1,.35 * (1 - k),1,.9,.08); } if (ad<.6) { dx=ex - gx; dy=ey - gy; dz=ez - gz; D=ln(dx,dy,dz); if (D>1) { k=mi===1 ? 1 : pm(300) / D + 1; pL(gx,gy,gz,gx + dx * k,gy + dy * k,gz + dz * k,pm(3.5),.6,.55,.5,1,.4,.35,.8,.55 * M.pow(1 - ad / .6,1.5)); } } if (mi===2 && ad<.06) flash(ex,ey,ez,ad,.06,cap(6),.9);}
+function bz(u,a,b,c,d,e,f,g,h,i) { var v=1 - u,p=v * v,q=2 * u * v,r=u * u; bv[0]=p * a + q * d + r * g; bv[1]=p * b + q * e + r * h; bv[2]=p * c + q * f + r * i;}
+function rpos(ab,d) { var e=ab>d ? ab - d : 0; if (ab<0) ab=0; bz(ab>d ? 1 : ab / d,rk[0],rk[1],rk[2],rk[3],rk[4],rk[5],rk[6],rk[7],rk[8]); bv[0]+=rk[9] * e; bv[1]+=rk[10] * e; bv[2]+=rk[11] * e;}
+function rocket(si,s,a,o) { var d=du(s),j,ab,gx,gy,gz,tx,ty,tz,dx,dy,dz,l2,D,off,cx,cy,cz,e,fb,tf,x,y,z,ai,g,mi,h,f; for (j=0; j<s.n; j++) { ab=a - j * .09; if (ab<0) break; if (ab>d + 1.4 || (mi=rend(si,s,o,j))<0) continue; gx=ap[0]; gy=ap[1]; gz=ap[2]; tx=ap[3]; ty=ap[4]; tz=ap[5]; dx=tx - gx; dy=ty - gy; dz=tz - gz; l2=ln(dx,dy,0) || 1; D=ln(l2,dz,0) || 1; off=s.hit ? D * (.06 + .06 * rnd(si * 16 + j,4)) * ((j & 1) ? 1 : -1) : 0; cx=(gx + tx) / 2 - dy / l2 * off; cy=(gy + ty) / 2 + dx / l2 * off; cz=(gz + tz) / 2; rk[0]=gx; rk[1]=gy; rk[2]=gz; rk[3]=cx; rk[4]=cy; rk[5]=cz; rk[6]=tx; rk[7]=ty; rk[8]=tz; rk[9]=2 * (tx - cx) / d; rk[10]=2 * (ty - cy) / d; rk[11]=2 * (tz - cz) / d; e=s.hit ? d : d + .5; if (ab<e) { fb=ab>d ? 1 - (ab - d) / .5 : 1; rpos(ab,d); x=bv[0]; y=bv[1]; z=bv[2]; rpos(ab - pm(10) * d / D,d); pL(x,y,z,bv[0],bv[1],bv[2],pm(2.2),1,1,.85,.6,1,.5,.2,.9 * fb); pS(x,y,z,pm(3),1,.9,.7,.9 * fb,2); pS(x,y,z,pm(8),1,.55,.25,.5 * fb,0,.4,0); } if (ab<e + .8) { tf=ab>d ? 1 - (ab - d) / (e - d + .8) : 1; rpos(ab<e ? ab : e,d); x=bv[0]; y=bv[1]; z=bv[2]; rpos(ab - .8,d); pL(x,y,z,bv[0],bv[1],bv[2],pm(1.6),.9,.8,.6,.45,.5,.35,.25,.4 * tf); } if (mi===2 && ab>=d && ab<d + .3) { ai=ab - d; g=ai / .3; flash(tx,ty,tz,ai,.1,cap(10),.9); for (h=0; h<8; h++) { f=TP * (h + rnd(si * 16 + j,80 + h)) / 8; dx=M.cos(f); dy=M.sin(f); e=pm(1000) * ai; D=mx(0,e - pm(150)); pL(tx + dx * D,ty + dy * D,tz,tx + dx * e,ty + dy * e,tz,pm(1.4),.6,1,.85,.55,1,.5,.2,.8 * (1 - g)); } } }}
+function build(F) { var t=F.t,i,j,n=F.n,dd,s,a,o,ty,es,en,ds,al,thr,len,x,y,z,w,c,k,bs,b,ar,lc,ar2,q,xs,gc; nl=ns=fx.nw=fx.nc=0; hid.fill(0); TC=F.team; MP=F.mpp>0 ? F.mpp : 1.9; for (i=0; i<n; i++) { if (!(F.V[i]>0)) continue; ty=TY[F.ty[i]]; es=ty.engines; ds=F.DS[i]; al=F.AL[i]; gc=MB[F.ty[i]] ? ty.guns.length : -1; if (far(F.P[i * 3],F.P[i * 3 + 1],F.P[i * 3 + 2],(26.4 * RM[F.ty[i]] + .5 * ty.len) * ds * 1.2,F)) continue; thr=M.pow(clamp(F.TH[i],0,1),.8); qrot(F.Q,i * 4,DX,0,t2,0); for (j=0; j<es.length; j++) { en=es[j]; xs=1; if (NF[i] && gc>=0) { q=cs(i,gc + j,t); if (q===3) continue; if (q===2) { a=age(t,csT); if (a>=R5.SPUT) continue; xs=(1 - a / R5.SPUT) * (rnd(i * 64 + j,77 + (a * 20 | 0))<.5 ? .35 : 1); } } wp(F.P,F.Q,i,en.p,ds); x=wv[0]; y=wv[1]; z=wv[2]; len=2 * en.r * (8 + 52 * thr) * ds * .22; lc=.6 * ty.len * ds; len=len * (.25 + .75 * thr); if (len>lc) len=lc; w=en.r * ds * .9; if (F.D && F.mpp) { dd=F.D - z; if (!(dd>1)) dd=1; lc=(ty.cls==='L' ? 3.6 : ty.cls==='M' ? 2.7 : 1.8) * F.mpp * dd / F.D; if (w>lc) w=lc; } k=al * (.3 + .7 * thr) * xs; lc=.55 + .45 * thr; pL(x,y,z,x + t2[0] * len,y + t2[1] * len,z + t2[2] * len,w,1,.95 * lc,.95 * lc,lc,.225,.25,.475,k); lc=w * 1.5; if (lc>en.r * ds * 1.6) lc=en.r * ds * 1.6; pS(x,y,z,lc,.7,.75,1,.3 * k,0,.4,0); } } if (!ready) { fx.nl=nl; fx.ns=ns; return; } for (i=0; i<N; i++) { s=CS[i]; a=age(t,s.t0); if (a>s.dur + s.n * .2 + 3 || !SC[i * 14 + 12]) continue; o=i * 14; if (s.kind===0) laser(F,i,s,a,o,0); else if (s.kind===1) rail(i,s,a,o); else if (s.kind===2) rocket(i,s,a,o); else laser(F,i,s,a,o,1); } for (i=0; i<NB; i++) boom(F,i); for (i=0; i<WL.length; i++) wreck(F,WL[i]); for (i=0; i<LA.length; i+=5) { a=age(t,LA[i + 1]); if (a<.1) flash(LA[i + 2],LA[i + 3],LA[i + 4],a,.1,cap(10),.9); } chips(F); fx.nc=nc; marks(F); for (i=0; i<n; i++) { DK[i]=0; if (!NF[i] || !MB[F.ty[i]]) continue; a=LF[i * 8]>=0 && age(t,LF[i * 8])<age(LF[i * 8 + 7],LF[i * 8]); for (j=0; j<sh.build(F.ty[i]).mods.length; j++) if (a || cs(i,MB[F.ty[i]] + j,t)>1) DK[i] |= 1 << j; } for (i=0; i<WC.length; i++) { c=WC[i]; if (!(F.V[c]>0)) continue; a=age(t,WS[i]); dd=WE[i] - WS[i]; if (a>=dd) continue; k=dd>=60 ? .5 : .5 * sstep(0,.4,a) * sstep(0,.4,dd - a); ds=F.DS[c]; b=(TY[F.ty[c]].bays || [])[WB[i]]; if (b) { wp(F.P,F.Q,c,b.p,ds); qrot(F.Q,c * 4,b.d,0,t2,0); pS(wv[0] + t2[0] * 4,wv[1] + t2[1] * 4,wv[2] + t2[2] * 4,pm(12 * ds / 1.32),1,.98,.92,k * .6,4); pS(wv[0],wv[1],wv[2],pm(5),1,.98,.92,k * .4,4); } } ar=ch.arrivals || []; for (i=0; i<ar.length; i++) { a=age(t,ar[i].t); c=ar[i].ship; if (a>=1.5 || !(F.V[c]>0)) continue; k=sstep(0,.15,a); ds=F.DS[c]; ty=TY[F.ty[c]]; es=ty.engines; qrot(F.Q,c * 4,DX,0,t2,0); dd=ty.len * ds * .4; ar2=.7 * k * (1 - sstep(.4,1.5,a)); bs=.45 * k * (1 - sstep(.5,1.5,a)); if (bs>.7 / es.length) bs=.7 / es.length; for (j=0; j<es.length; j++) { en=es[j]; wp(F.P,F.Q,c,en.p,ds); x=wv[0]; y=wv[1]; z=wv[2]; w=en.r * ds * .9; if (w>pm(2.5)) w=pm(2.5); pL(x,y,z,x + t2[0] * dd,y + t2[1] * dd,z + t2[2] * dd,w,.9,.85,.85,1,.3,.3,.7,ar2); pS(x,y,z,pm(10),.85,.8,1,bs,4); if (a<.3) pS(x,y,z,pm(4),1,1,1,.9 * (1 - a / .3),3,.8,0); } } fx.nl=nl; fx.ns=ns;}
+O81B.fx=fx;})();

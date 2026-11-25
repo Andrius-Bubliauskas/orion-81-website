@@ -9,7 +9,7 @@
  wS = 0, wN = 0, fps = 0, jn = 0, rt = 0, pw = 0, pi = 0, docH = -1, sOk = 0, S = [0, 0, 0, 0, 0],
  ids = 'top stats chart cards doors'.split(' '), cS = 0, cN = 0, cL = 0, cM = 1e9,
  hl = 0, js = new Float64Array(120), jt = new Float64Array(120), hs = new Float64Array(120), rc = new Float64Array(120),
- ou = { p: [0, 0, 0], q: [0, 0, 0, 1], vis: 0, sh: 0, hit: 0, hd: [1, 0, 0], thr: 0 };
+ ou = { p: [0, 0, 0], q: [0, 0, 0, 1], vis: 0, sh: 0, so: 0, sc: 1e9, sr: 1e9, hit: 0, hd: [1, 0, 0], thr: 0 };
  function tm() { return { S: 0, M: 0, L: 0, present: 0, total: 0 }; }
  function now() { return performance.now(); }
  function z(n) { return new Float32Array(n); }
@@ -75,23 +75,26 @@
  C.lblend(F.light, F.zw, O.scenery.zones);
  }
  function ships(t) {
- var ch = O.choreo, i, v, p, s, R, y1 = camY + F.yc * F.mpp, y0 = camY - (F.cssH - F.yc) * F.mpp,
+ var ch = O.choreo, pz = O.fx && O.fx.pose, i, v, p, s, R, y1 = camY + F.yc * F.mpp, y0 = camY - (F.cssH - F.yc) * F.mpp,
  hw = F.cssW * F.mpp * 0.575, pad = (y1 - y0) * 0.075, x, y;
  for (i = 0; i < F.n; i++) {
- ch.state(i, t, ou);
+ if (pz) pz(i, t, ou); else ch.state(i, t, ou);
  p = ou.p; v = ou.vis; x = p[0]; y = p[1];
  F.P.set(p, 3 * i); F.HD.set(ou.hd, 3 * i); F.Q.set(ou.q, 4 * i);
- F.V[i] = v; F.SH[i] = ou.sh; F.HT[i] = ou.hit; F.TH[i] = ou.thr;
+ F.V[i] = v; F.SH[i] = ou.sh; F.HT[i] = ou.hit; F.TH[i] = ou.thr; F.SO[i] = ou.so; F.SC[i] = ou.sc; F.SR[i] = ou.sr;
  s = sc[i]; F.AL[i] = v; F.DS[i] = s; R = rd[i] * s;
  F.on[i] = v > 0 && M.abs(x) < hw + R && y > y0 - pad - R && y < y1 + pad + R ? 1 : 0;
  }
  }
  function draw(t, dt) {
+ var fd, i, j;
  if (!size()) return;
  F.tier = tier; F.mode = mode; F.t = t;
  cam(dt);
  ships(t);
  O.fx.build(F);
+ fd = O.fx.FD;
+ if (fd) for (i = 0; i < F.n; i++) if (fd[4 * i + 3] < 0.6) for (j = 0; j < 3; j++) F.HD[3 * i + j] = fd[4 * i + j];
  O.render.frame(F, O.fx);
  }
  function frame(n) {
@@ -176,7 +179,7 @@
  F = {
  vp: z(16), eye: z(3), light: { dir: z(3), color: z(3), ambient: z(3) }, zw: z(5), team: z(6), n: n,
  ty: new Int16Array(n), tm: new Uint8Array(n), P: z(3 * n), Q: z(4 * n), V: z(n), SH: z(n),
- HT: z(n), HD: z(3 * n), TH: z(n), DS: z(n), AL: z(n), on: new Uint8Array(n)
+ HT: z(n), HD: z(3 * n), SO: z(n), SC: z(n), SR: z(n), TH: z(n), DS: z(n), AL: z(n), on: new Uint8Array(n)
  };
  sc = z(n); rd = z(n); cl = [];
  for (i = 0; i < n; i++) {
