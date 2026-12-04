@@ -1,6 +1,6 @@
 # orion-81.io
 
-This folder is the whole orion-81.io website, version 3.10.1. A bar at the top of every page links its seven parts.
+This folder is the whole orion-81.io website, version 3.11.0. A bar at the top of every page links its seven parts.
 
 ## What it holds
 
@@ -22,7 +22,7 @@ This folder is the whole orion-81.io website, version 3.10.1. A bar at the top o
   and our notes, a table comparing 3D file formats for Unreal Engine 5 (Day 1), and links to the game's trailer and its ship gallery.
   **Full devlog** (`epic-jam-2026/full-devlog/index.html`): every entry of the team's jam devlog (84 entries, 13 to 15 November), grouped
   by day as folded cards, with search and a team filter (`js/jam-devlog.js`; without script the page is the full list). It is
-  generated, not hand-edited: `build_site_full_devlog.py` (kept beside the jam's devlog builders, in `D:\Games\2026 Epic Jam\devlog-page`)
+  generated, not hand-edited: `build_site_full_devlog.py`
   turns the jam repo's `update-for-devlog.md` into this page. Version 3.5.0 (15 November 2026) added Days 2 to 4, the row of day links,
   the trailer and gallery links, and the Full devlog sub-tab.
 * **Careers** (`careers/index.html`): seven internship adverts (3D Asset Artist, Level Designer, Technical Artist, Backend Engineer, Webmaster, PR Manager and Full-Stack
