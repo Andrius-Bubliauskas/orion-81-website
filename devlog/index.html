@@ -88,6 +88,13 @@
   <ol class="pg-log" id="o81-log">
     <li class="pg-entry rv">
       <span class="pg-date">5 December</span>
+      <h3 class="pg-entry-h">A map of every file, and a tab that shows it growing</h3>
+      <p>On 5 December Andrius made the Repository File Knowledge Graph, the RFKG, mandatory in every Orion-81 repository and project. It is a map of the files of a repository: each file is a point, and a line joins two files where one uses, includes or mentions the other. Program code is read by a local tool that costs nothing; documents are read by a Claude agent. The map is kept on each machine and is not committed; what is committed is the recipe for building it and a stamp that says which files it was built from.</p>
+      <p>The rule is the same for every task. Consult the graph first, do the work, pass the checks, update the graph, and only then merge. A branch whose stamp does not match its files is not merged, and every brief to an AI session for work in a repository names this loop.</p>
+      <p>The Progress views have a third tab, Repository File Knowledge Graph (RFKG). Two arrow buttons step through the game repository's pull requests, from the first to the newest, and each click shows how the graph grows: the files added, the files removed and the links added. Choose a point to see in plain words what that file is. The repository already held 1,829 files before its first pull request, so the graph starts large; seven pull requests later it holds 1,900.</p>
+    </li>
+    <li class="pg-entry rv">
+      <span class="pg-date">5 December</span>
       <h3 class="pg-entry-h">The picked ships inside the game, a new number for the loop, and the lanes counted</h3>
       <p>Two more builds drawn by Unreal Engine 5.8.4 were packaged and tagged on 4 December, 0.24.2 and 0.30.0. 0.24.2 let the game draw the forty-two ships that Andrius picked from the project's ship album, through a separate launcher and for drawing only; it also carried into a released build the merges of 2 and 3 December: parts of the look, the city slice as a flag match and the five large ship classes. 0.30.0, tagged at 23:04 UTC, puts the album ships inside the game program itself. On the start screen, Enter on the ship row opens a list of fifty-eight rows, the sixteen classes' standard ships and the forty-two album ships, each with its role and size. An album ship flies under its class's rules with its own model, its own paints (colour, gloss, metal and lamps, both faces of every triangle drawn) and a hit volume fitted to its shape; enemies keep their class hulls. The separate launcher is gone: it is one program. Andrius numbered the build 0.30.0 as the stable base of everything to come.</p>
       <p>The build is internal and for Andrius only. It was released after two review passes by a fresh independent reviewer (Claude Fable 5.2; go, with conditions) and after the checks passed: the rules and engine tests, a packaged run in which all forty-two ships drew, and a fresh judge's comparison of packaged pictures with the album, forty-two of forty-two "same paints". Known not to match yet: the hit volume is larger than the model on thirty of the forty-two ships; the lamps have no glow halo, shaded faces read darker and bluer than the album's lit view, and thin parts are hard to see from the chase distance; and on some ships stacked paint layers keep only one of their two paints. One look test also fails when it runs with a renderer, a fault of the test's camera and not of the look, and the checks on a second compiler have not run on this computer.</p>
@@ -366,7 +373,7 @@
   <p>&copy; 2026 Andrius Bubliauskas. All rights reserved.</p>
   <p>Anthropic, Claude and Claude Code are trademarks of Anthropic, PBC. Orion-81 is not affiliated with, sponsored or endorsed by Anthropic.</p>
   <p>No trackers, no cookies, nothing loaded from other sites.</p>
-  <p>Site version 3.12.0, updated 5 December 2026.</p>
+  <p>Site version 3.13.0, updated 5 December 2026.</p>
 </footer>
 <script src="../assets/data/test-index.js"></script>
 <script src="../assets/data/progress-stats.js"></script>

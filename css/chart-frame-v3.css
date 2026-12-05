@@ -63,6 +63,13 @@
   .site-bar .o81-subtab[aria-current="page"]::after { left: 10px; right: 10px; }
 }
 
+/* 3.13.0: three subtabs (the third is long): up to 560 px wide they stay on one row and share it, the words of a link breaking inside it */
+@media (max-width: 560px) {
+  .site-bar .o81-subtabs { flex-wrap: nowrap; }
+  .site-bar .o81-subtab { flex: 1 1 auto; min-width: 0; padding: 0 8px; font-size: 0.75rem; line-height: 1.15; }
+  .site-bar .o81-subtab[aria-current="page"]::after { left: 8px; right: 8px; }
+}
+
 /* the theme button keeps its size; the page's own `button` rule must not shrink or restyle it */
 .site-bar .theme-btn { width: var(--hit); height: var(--hit); min-height: var(--hit); padding: 0; background: transparent; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--text); }
 .site-bar .theme-btn:hover { background: var(--raised); border-color: var(--primary); }

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orion-81 Repository File Knowledge Graph (RFKG)</title>
+<meta name="description" content="The Repository File Knowledge Graph (RFKG) of the Orion-81 game repository, pull request by pull request: every file a dot, every link between files a line, growing from the first pull request to now.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="../assets/img/logo/favicon-180.png">
+<link rel="apple-touch-icon" href="../assets/img/logo/favicon-180.png">
+<!-- (c) 2026 Andrius Bubliauskas. All rights reserved. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/chart-frame-v3.css">
+<link rel="stylesheet" href="../css/rfkg.css">
+<script src="../js/site.js"></script>
+</head>
+<body data-o81-page="rfkg">
+<a class="skip" href="#main">Skip to content</a>
+<div class="site-bar"><div class="bar-in">
+<nav class="o81-tabs" aria-label="Site">
+  <a class="o81-tab" data-tab="home" data-clean="../" href="../index.html">Home</a>
+  <a class="o81-tab" data-tab="devlog" data-clean="./" href="index.html">Orion-81 devlog</a>
+  <a class="o81-tab" data-tab="progress" data-clean="progress.html" href="progress.html" aria-current="page">Progress</a>
+  <a class="o81-tab" data-tab="orchestration" data-clean="../orchestration/" href="../orchestration/index.html">Orchestration</a>
+  <a class="o81-tab" data-tab="jam" data-clean="../epic-jam-2026/" href="../epic-jam-2026/index.html">Epic Jam 2026</a>
+  <a class="o81-tab" data-tab="careers" data-clean="../careers/" href="../careers/index.html">Careers</a>
+  <a class="o81-tab" data-tab="poc" data-clean="../poc/" href="../poc/index.html">Orion POC</a>
+</nav>
+<button type="button" class="theme-btn" id="o81-theme" aria-pressed="false" aria-label="Light theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+<nav class="o81-subtabs" aria-label="Progress views">
+  <a class="o81-subtab" data-subtab="chart" href="progress.html">Progress chart</a>
+  <a class="o81-subtab" data-subtab="agents" href="agent-provenance.html">Agent Provenance Graph</a>
+  <a class="o81-subtab" data-subtab="rfkg" href="rfkg.html" aria-current="page">Repository File Knowledge Graph (RFKG)</a>
+</nav>
+</div>
+<main id="main">
+<section class="rf-wide rf-head" aria-labelledby="rf-h">
+  <h1 id="rf-h">Repository File Knowledge Graph (RFKG)</h1>
+  <p>The RFKG is a map of a repository's files: every file is a dot sized by the symbols it holds and coloured by its area, and a line joins two files when one calls, includes or mentions the other. On 5 December 2026 Andrius made an RFKG mandatory in every Orion-81 repository, so every task starts by asking it. Use the arrows, or the left and right keys, to step through the game repository's merged pull requests from the first to now, and click a dot to see what the file is.</p>
+</section>
+
+<section class="rf-wide" aria-label="The graph">
+  <div class="rf-controls">
+    <button type="button" class="rf-arrow" id="rf-prev" aria-label="Previous pull request" title="Previous (left arrow key)">&#9664;</button>
+    <div class="rf-frame">
+      <div class="rf-step" id="rf-step"></div>
+      <div class="rf-title" id="rf-title"></div>
+      <div class="rf-when" id="rf-when"></div>
+    </div>
+    <button type="button" class="rf-arrow" id="rf-next" aria-label="Next pull request" title="Next (right arrow key)">&#9654;</button>
+    <div class="rf-bar" aria-hidden="true"><i id="rf-fill"></i></div>
+  </div>
+  <div class="rf-counts">
+    <div class="rf-count"><span>Files</span><div id="rf-c-files"></div></div>
+    <div class="rf-count"><span>Symbols</span><div id="rf-c-syms"></div></div>
+    <div class="rf-count"><span>Links between files</span><div id="rf-c-links"></div></div>
+  </div>
+  <div class="rf-stage">
+    <div class="rf-canvaswrap" id="rf-wrap">
+      <canvas id="rf-canvas" tabindex="0" role="img" aria-label="Graph of the repository's files, one dot per file. Use the search box to find and open any file; the left and right arrow keys step through the pull requests."></canvas>
+      <div class="rf-search">
+        <label class="sr-only" for="rf-search">Find a file</label>
+        <input type="search" id="rf-search" placeholder="Find a file, e.g. world.hpp" autocomplete="off" spellcheck="false">
+        <div class="rf-results" id="rf-results" hidden></div>
+      </div>
+      <div class="rf-tools">
+        <button type="button" class="rf-tool" id="rf-zin" aria-label="Zoom in">+</button>
+        <button type="button" class="rf-tool" id="rf-zout" aria-label="Zoom out">−</button>
+        <button type="button" class="rf-tool rf-reset" id="rf-zreset" aria-label="Reset the view">Fit</button>
+      </div>
+      <div class="rf-tip" id="rf-tip" hidden></div>
+    </div>
+    <aside class="rf-panel" id="rf-panel" data-open="0" aria-label="The selected file"></aside>
+  </div>
+  <div class="rf-legend" id="rf-legend" role="group" aria-label="Areas of the repository (press to hide or show)"></div>
+  <p class="sr-only" id="rf-live" role="status" aria-live="polite"></p>
+  <p class="rf-hint">Drag to pan; zoom with the wheel, a two-finger pinch or the + and − buttons. Each file shows its six strongest links. The graph comes from the code's structure (read by a local tool) and the documents' headings. Changes are counted against the step before; for PR #1, against the repository just before it.</p>
+  <noscript><p>The graph needs JavaScript. It draws the files of the game repository on a canvas, one pull request at a time.</p></noscript>
+</section>
+</main>
+<footer class="pg-footer">
+  <p>&copy; 2026 Andrius Bubliauskas. All rights reserved.</p>
+  <p>Anthropic, Claude and Claude Code are trademarks of Anthropic, PBC. Orion-81 is not affiliated with, sponsored or endorsed by Anthropic.</p>
+  <p>No trackers, no cookies, nothing loaded from other sites.</p>
+  <p>Site version 3.13.0, updated 5 December 2026.</p>
+</footer>
+<script src="../js/tabbar.js"></script>
+<script src="../assets/data/rfkg-history.js"></script>
+<script src="../js/rfkg.js"></script>
+</body>
+</html>

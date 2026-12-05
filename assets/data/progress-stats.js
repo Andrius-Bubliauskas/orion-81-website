@@ -3,9 +3,9 @@
 window.ORION81_PROGRESS = {
   "generated": "5 December 2026",
   "tests": 2005,
-  "commits": 1786,
-  "items_done": 933,
-  "items_total": 1171,
+  "commits": 1790,
+  "items_done": 937,
+  "items_total": 1177,
   "milestones_done": 7,
   "milestones_total": 19,
   "estimate": {
