@@ -1,11 +1,11 @@
 /* (c) 2026 Andrius Bubliauskas. All rights reserved.
    Generated from the project tracker and the test index. Totals only. Do not edit by hand. */
 window.ORION81_PROGRESS = {
-  "generated": "3 December 2026",
+  "generated": "5 December 2026",
   "tests": 2005,
-  "commits": 1723,
-  "items_done": 756,
-  "items_total": 1088,
+  "commits": 1786,
+  "items_done": 933,
+  "items_total": 1171,
   "milestones_done": 7,
   "milestones_total": 19,
   "estimate": {
