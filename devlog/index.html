@@ -87,6 +87,13 @@
   </div>
   <ol class="pg-log" id="o81-log">
     <li class="pg-entry rv">
+      <span class="pg-date">6 December</span>
+      <h3 class="pg-entry-h">The finished branches are cleaned away, and the graph still shows them</h3>
+      <p>Late on 5 December Andrius said yes to a clean-up that had waited since the 0.30.0 release. Every lane of the game repository that was already wholly inside the main engine line was removed: 1,087 of them, namely 195 branches on the code host, 450 branches on the build computer and 442 working folders, each a separate checkout of the code where one task was done. Together the folders held about 159 GB of old build output, and that space is free again. Another 94 lanes were kept, because they are still in use or hold work that is not merged, each with its reason. The clean-up was planned for version 3.12.1; the RFKG tab took 3.13.0 first, so it is 3.13.1.</p>
+      <p>Nothing was lost. Before the first removal every item went into a restore ledger, a table with its exact commit and the one command that brings it back, and each item was checked again just before it went. Its work was already in the engine line, so the commits are all still there. The logs and pictures of the removed folders were saved first.</p>
+      <p>The Agent Provenance Graph still draws every removed lane, under its own name, in its own column and rows, marked as deleted. The graph's generator learns a lane from the branches that exist, so this update gives it the ledger as an extra input. In a trial run without it, 546 commits were drawn under other lane names, eleven lanes were lost and 98 links between sessions and their commits were weakened. As in every update of this site, the graph and the Progress chart were generated again first.</p>
+    </li>
+    <li class="pg-entry rv">
       <span class="pg-date">5 December</span>
       <h3 class="pg-entry-h">A map of every file, and a tab that shows it growing</h3>
       <p>On 5 December Andrius made the Repository File Knowledge Graph, the RFKG, mandatory in every Orion-81 repository and project. It is a map of the files of a repository: each file is a point, and a line joins two files where one uses, includes or mentions the other. Program code is read by a local tool that costs nothing; documents are read by a Claude agent. The map is kept on each machine and is not committed; what is committed is the recipe for building it and a stamp that says which files it was built from.</p>
@@ -373,7 +380,7 @@
   <p>&copy; 2026 Andrius Bubliauskas. All rights reserved.</p>
   <p>Anthropic, Claude and Claude Code are trademarks of Anthropic, PBC. Orion-81 is not affiliated with, sponsored or endorsed by Anthropic.</p>
   <p>No trackers, no cookies, nothing loaded from other sites.</p>
-  <p>Site version 3.13.0, updated 5 December 2026.</p>
+  <p>Site version 3.13.1, updated 6 December 2026.</p>
 </footer>
 <script src="../assets/data/test-index.js"></script>
 <script src="../assets/data/progress-stats.js"></script>
